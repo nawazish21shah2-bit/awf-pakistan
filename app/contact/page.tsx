@@ -18,6 +18,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -258,15 +259,39 @@ export default function ContactPage() {
 
         {/* Office Location Map */}
         <div className="rounded-3xl overflow-hidden shadow-md border border-gray-200 h-72 w-full relative bg-gray-100 flex items-center justify-center">
-          <iframe
-            title="AWF Pakistan Office Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106197.83984144414!2d72.94605929285408!3d33.6844202!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3bdb02b6!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          {mapLoaded ? (
+            <iframe
+              title="AWF Pakistan Office Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106197.83984144414!2d72.94605929285408!3d33.6844202!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3bdb02b6!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div className="flex flex-col items-center justify-center text-center px-6 space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-display font-bold text-base text-primary">
+                  AWF Pakistan Office Location
+                </p>
+                <p className="text-xs text-muted max-w-md">
+                  Click below to load the interactive Google Map.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMapLoaded(true)}
+                className="inline-flex items-center gap-2 bg-primary hover:bg-primary-soft text-white font-bold text-xs px-5 py-2.5 rounded-full shadow-sm transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Load Interactive Map</span>
+              </button>
+            </div>
+          )}
         </div>
       </main>
     </div>
