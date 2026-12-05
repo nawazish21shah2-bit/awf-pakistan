@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getPKPrograms, getPKPosts } from "@/lib/queries";
+import { getPKProgramSlugs, getPKPostSitemapEntries } from "@/lib/queries";
 
 export const revalidate = 3600; // Revalidate sitemap every hour
 
@@ -31,8 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const [programs, posts] = await Promise.all([
-      getPKPrograms(),
-      getPKPosts(),
+      getPKProgramSlugs(),
+      getPKPostSitemapEntries(),
     ]);
 
     // Dynamic project routes
