@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -9,7 +6,7 @@ import {
   Building2,
   ShieldCheck,
 } from "lucide-react";
-import { useI18n } from "@/lib/i18n/context";
+import enMessages from "@/messages/en.json";
 
 const pillars = [
   {
@@ -71,8 +68,6 @@ const pillars = [
 ];
 
 export function PKWhyChooseUs() {
-  const { t } = useI18n();
-
   return (
     <section className="py-20 sm:py-28 bg-gradient-to-b from-[#fafbfc] via-white to-[#fafbfc] relative overflow-hidden">
       {/* Background Decorative Accents */}
@@ -85,10 +80,10 @@ export function PKWhyChooseUs() {
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 text-accent px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_0_3px_rgba(var(--color-accent-rgb),0.3)]" />
-            <span>{t("sections.whyChooseEyebrow", "Trust & Accountability")}</span>
+            <span>{enMessages.sections.whyChooseEyebrow}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary tracking-tight">
-            {t("sections.whyChooseTitle", "Four Pillars of Transparent Welfare")}
+            {enMessages.sections.whyChooseTitle}
           </h2>
           <p className="text-muted text-base sm:text-lg leading-relaxed">
             We bridge global donor generosity with verified ground execution across Pakistan, guaranteeing that every contribution creates authentic, measurable impact.

@@ -1,15 +1,10 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Sparkles, CheckCircle2 } from "lucide-react";
 import { featuredProject } from "@/data/pk/home";
-import { useI18n } from "@/lib/i18n/context";
+import enMessages from "@/messages/en.json";
 
 export function PKFeaturedProject() {
-  const { t } = useI18n();
-
   return (
     <section className="py-16 bg-surface-warm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,7 +15,7 @@ export function PKFeaturedProject() {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 bg-accent text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{t("sections.featuredEyebrow", "Featured Initiative")}</span>
+                <span>{enMessages.sections.featuredEyebrow}</span>
               </span>
               <span className="text-xs font-bold uppercase tracking-wider text-muted px-2 py-1 bg-gray-100 rounded-md">
                 {featuredProject.category}

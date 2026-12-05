@@ -1,16 +1,23 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, ShieldCheck, MapPin, Phone, Mail } from "lucide-react";
 import { pkSite, footerQuickLinks, footerServices, footerSupport } from "@/data/pk/site";
-import { useI18n } from "@/lib/i18n/context";
-import { PKLocaleToggle } from "./PKLocaleToggle";
+import enMessages from "@/messages/en.json";
+
+function t(path: string, fallback = ""): string {
+  const keys = path.split(".");
+  let current: unknown = enMessages;
+  for (const key of keys) {
+    if (current && typeof current === "object" && key in current) {
+      current = (current as Record<string, unknown>)[key];
+    } else {
+      return fallback || path;
+    }
+  }
+  return typeof current === "string" ? current : fallback || path;
+}
 
 export function PKFooter() {
-  const { t } = useI18n();
-
   return (
     <footer className="bg-primary text-white border-t border-white/10">
       {/* Top Banner: WhatsApp Direct Donation Call-To-Action */}
