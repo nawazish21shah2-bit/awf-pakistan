@@ -55,13 +55,3 @@ h1, h2, h3, h4, h5, h6 {
               radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-primary) 5%, transparent) 0%, transparent 45%),
               #fafbfc;
 }
-
-/* Smooth Swiper slide transitions */
-.swiper-fade .swiper-slide {
-  pointer-events: none;
-  transition-property: opacity;
-}
-
-.swiper-fade .swiper-slide-active {
-  pointer-events: auto;
-}
