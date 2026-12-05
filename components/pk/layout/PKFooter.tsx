@@ -19,10 +19,7 @@ function t(path: string, fallback = ""): string {
 
 export function PKFooter() {
   return (
-    <footer
-      className="cv-section bg-primary text-white border-t border-white/10"
-      style={{ containIntrinsicSize: "auto 750px" }}
-    >
+    <footer className="bg-primary text-white border-t border-white/10">
       {/* Top Banner: WhatsApp Direct Donation Call-To-Action */}
       <div className="bg-gradient-to-r from-accent to-accent-deep py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
