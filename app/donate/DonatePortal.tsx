@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Heart,
@@ -16,7 +17,6 @@ import {
   Check,
 } from "lucide-react";
 import { pkSite } from "@/data/pk/site";
-import { PKNavButton } from "@/components/pk/common/PKNavButton";
 
 type Currency = "PKR" | "USD" | "AED" | "SAR";
 
@@ -212,11 +212,10 @@ export function DonatePortal() {
 
         {/* Proceed to Payment / Card Gateway Option */}
         <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <PKNavButton
+          <Link
             href={`/payment-coming-soon?currency=${currency}&amount=${amount}${
               projectParam ? `&project=${projectParam}` : ""
             }`}
-            loadingText="Proceeding..."
             className="w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-deep text-white font-bold py-4 px-6 rounded-2xl shadow-glow text-sm transition-all hover:scale-[1.01]"
           >
             <Heart className="w-4 h-4 fill-white" />
@@ -224,7 +223,7 @@ export function DonatePortal() {
               Donate Online ({currencySymbols[currency]} {amount.toLocaleString()})
             </span>
             <ArrowRight className="w-4 h-4" />
-          </PKNavButton>
+          </Link>
 
           <a
             href={pkSite.whatsappHref}

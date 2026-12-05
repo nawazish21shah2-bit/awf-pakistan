@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Heart, ArrowUpRight } from "lucide-react";
 import { heroSlides } from "@/data/pk/home";
 import enMessages from "@/messages/en.json";
-import { PKNavButton } from "@/components/pk/common/PKNavButton";
 import { PKHeroSliderClient } from "./PKHeroSliderClient";
 import "@/app/styles/hero-slider.css";
 
@@ -51,23 +51,21 @@ export function PKHeroSlider() {
 
           {/* Action Buttons */}
           <div className="hero-slider__actions">
-            <PKNavButton
+            <Link
               href={firstSlide.donateUrl || "/donate"}
-              loadingText="Opening..."
               className="hero-slider__btn-primary"
             >
               <Heart className="w-5 h-5 fill-white text-white" />
               <span>{enMessages.hero.donateBtn || "Donate Now"}</span>
-            </PKNavButton>
+            </Link>
 
-            <PKNavButton
+            <Link
               href={firstSlide.learnMoreHref || "/projects"}
-              loadingText="Opening..."
               className="hero-slider__btn-secondary"
             >
               <span>{enMessages.hero.projectsBtn || "Explore Project"}</span>
               <ArrowUpRight className="w-4 h-4" />
-            </PKNavButton>
+            </Link>
           </div>
         </div>
       </div>

@@ -8,7 +8,6 @@ import { Menu, X, ChevronDown, Heart, Phone, Mail, HeartHandshake } from "lucide
 import { pkSite, mainNav } from "@/data/pk/site";
 import { useI18n } from "@/lib/i18n/context";
 import { PKLocaleToggle } from "./PKLocaleToggle";
-import { PKNavButton } from "@/components/pk/common/PKNavButton";
 import { cn } from "@/lib/cn";
 
 export function PKHeader() {
@@ -173,14 +172,13 @@ export function PKHeader() {
           {/* Donate Button & Language Toggle Far Right */}
           <div className="hidden lg:flex items-center gap-3">
             {/* <PKLocaleToggle scrolled={scrolled} /> */}
-            <PKNavButton
+            <Link
               href="/donate"
-              loadingText="Loading..."
               className="inline-flex items-center gap-2 bg-accent hover:bg-accent-deep text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-glow transition-all hover:scale-105 active:scale-95"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>{t("nav.donate", "Donate Now")}</span>
-            </PKNavButton>
+            </Link>
           </div>
 
           {/* Mobile Actions */}
@@ -260,15 +258,14 @@ export function PKHeader() {
 
           {/* Bottom donate button */}
           <div className="px-5 pb-8 pt-4 shrink-0 border-t border-white/10">
-            <PKNavButton
+            <Link
               href="/donate"
-              loadingText="Loading..."
               className="w-full inline-flex items-center justify-center gap-2 bg-accent text-white font-bold py-4 rounded-xl shadow-lg text-base"
               onClick={() => setMobileOpen(false)}
             >
               <Heart className="w-5 h-5 fill-white" />
               <span>{t("nav.donate", "Donate Now")}</span>
-            </PKNavButton>
+            </Link>
           </div>
         </div>
       )}

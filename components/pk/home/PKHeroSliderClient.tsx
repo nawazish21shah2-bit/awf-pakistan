@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Heart, ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { PKNavButton } from "@/components/pk/common/PKNavButton";
 import { cn } from "@/lib/cn";
 
 export interface HeroSlideData {
@@ -219,19 +219,17 @@ export function PKHeroSliderClient({
                     <p className="hero-slider__text">{slide.description}</p>
 
                     <div className="hero-slider__actions">
-                      <PKNavButton
+                      <Link
                         href={slide.donateUrl || "/donate"}
-                        loadingText={isUrdu ? "لوڈ ہو رہا ہے..." : "Opening..."}
                         className="hero-slider__btn-primary"
                         tabIndex={isActive ? undefined : -1}
                       >
                         <Heart className="w-5 h-5 fill-white text-white" />
                         <span>{isUrdu ? "عطیہ کریں" : t("hero.donateBtn", "Donate Now")}</span>
-                      </PKNavButton>
+                      </Link>
 
-                      <PKNavButton
+                      <Link
                         href={slide.learnMoreHref || "/projects"}
-                        loadingText={isUrdu ? "لوڈ ہو رہا ہے..." : "Opening..."}
                         className="hero-slider__btn-secondary"
                         tabIndex={isActive ? undefined : -1}
                       >
@@ -239,7 +237,7 @@ export function PKHeroSliderClient({
                           {isUrdu ? "منصوبہ دیکھیں" : t("hero.projectsBtn", "Explore Project")}
                         </span>
                         <ArrowUpRight className="w-4 h-4" />
-                      </PKNavButton>
+                      </Link>
                     </div>
                   </div>
                 </div>
