@@ -14,7 +14,7 @@ import {
   MessageCircle,
   Folder,
 } from "lucide-react";
-import { getPKPostBySlug, getPKPosts, getRelatedPKPosts } from "@/lib/queries";
+import { getPKPostBySlug, getPKPostSitemapEntries, getRelatedPKPosts } from "@/lib/queries";
 import { pkSite } from "@/data/pk/site";
 
 type Props = {
@@ -25,7 +25,7 @@ export const revalidate = 60;
 
 export async function generateStaticParams() {
   try {
-    const posts = await getPKPosts();
+    const posts = await getPKPostSitemapEntries();
     return posts.map((p) => ({ slug: p.slug }));
   } catch {
     return [];
@@ -48,13 +48,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogDetailPage({ params }: Props) {
-  const post = await getPKPostBySlug(params.slug);
+  const [post, relatedPosts] = await Promise.all([
+    getPKPostBySlug(params.slug),
+    getRelatedPKPosts(params.slug),
+  ]);
 
   if (!post) {
     notFound();
   }
-
-  const relatedPosts = await getRelatedPKPosts(post.slug);
   const body = (post.body || {}) as any;
 
   const openingParas: string[] = Array.isArray(body?.opening) ? body.opening : [];

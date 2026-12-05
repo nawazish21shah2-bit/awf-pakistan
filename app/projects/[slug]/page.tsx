@@ -3,7 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heart, ShieldCheck, Folder, ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
-import { getPKProgramBySlug, getRelatedPKPrograms, getPKPrograms } from "@/lib/queries";
+import {
+  getPKProgramBySlug,
+  getPKRelatedProgramPool,
+  selectRelatedPKPrograms,
+  getPKProgramSlugs,
+} from "@/lib/queries";
 import { resolveProjectImage } from "@/lib/images";
 import { PKProgramGallery } from "@/components/pk/projects/PKProgramGallery";
 import { programGalleries } from "@/data/pk/program-galleries";
@@ -17,8 +22,7 @@ export const revalidate = 60;
 
 export async function generateStaticParams() {
   try {
-    const programs = await getPKPrograms();
-    return programs.map((p) => ({ slug: p.slug }));
+    return await getPKProgramSlugs();
   } catch {
     return [];
   }
@@ -41,13 +45,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
-  const project = await getPKProgramBySlug(params.slug);
+  const [project, relatedPool] = await Promise.all([
+    getPKProgramBySlug(params.slug),
+    getPKRelatedProgramPool(),
+  ]);
 
   if (!project) {
     notFound();
   }
 
-  const relatedProjects = await getRelatedPKPrograms(project.slug, project.category);
+  const relatedProjects = selectRelatedPKPrograms(
+    relatedPool,
+    project.slug,
+    project.category
+  );
 
   // Extract body content and paragraphs
   const body = (project.body || {}) as any;
