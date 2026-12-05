@@ -199,7 +199,7 @@
 }
 
 .hero-slider__title--urdu {
-  font-family: var(--font-noto-urdu), serif;
+  font-family: "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Nastaliq Urdu", "Noto Naskh Arabic", Tahoma, serif;
   font-size: clamp(2.2rem, 4.8vw, 3.6rem);
   line-height: 1.5;
 }

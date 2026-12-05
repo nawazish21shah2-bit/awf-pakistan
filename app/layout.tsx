@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Manrope, Fraunces, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Manrope, Fraunces } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { PKHeader } from "@/components/pk/layout/PKHeader";
 import { PKFooter } from "@/components/pk/layout/PKFooter";
@@ -18,13 +18,6 @@ const manrope = Manrope({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  display: "swap",
-});
-
-const notoUrdu = Noto_Nastaliq_Urdu({
-  subsets: ["arabic"],
-  variable: "--font-noto-urdu",
-  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -87,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} ${notoUrdu.variable} h-full`}>
+    <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased text-foreground bg-background">
         <Suspense fallback={null}>
           <NavigationProgressBar />

@@ -4,9 +4,6 @@
 
 
 :root {
-  --font-manrope: 'Manrope', system-ui, sans-serif;
-  --font-fraunces: 'Fraunces', Georgia, serif;
-
   /* Color scheme variables - will be set by customizer */
   --color-primary: #004d00;
   --color-primary-soft: #006600;
@@ -19,7 +16,7 @@
 body {
   color: #1a2b1a;
   background: #fafbfc;
-  font-family: var(--font-manrope);
+  font-family: var(--font-manrope), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "kern" 1, "liga" 1;
@@ -37,7 +34,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Urdu/Arabic text rendering */
 [lang="ur"], .font-urdu {
-  font-family: var(--font-noto-urdu), "Noto Nastaliq Urdu", serif;
+  font-family: "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Nastaliq Urdu", "Noto Naskh Arabic", Tahoma, serif;
   font-size: 1.1em;
   line-height: 2;
   direction: rtl;
