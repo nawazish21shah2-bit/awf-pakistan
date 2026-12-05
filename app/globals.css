@@ -55,3 +55,9 @@ h1, h2, h3, h4, h5, h6 {
               radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--color-primary) 5%, transparent) 0%, transparent 45%),
               #fafbfc;
 }
+
+/* Defer layout and paint for offscreen homepage sections */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

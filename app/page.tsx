@@ -34,28 +34,44 @@ export default async function HomePage() {
       <PKImpactStats stats={stats} />
 
       {/* 3. About Us Section */}
-      <PKHomeAbout />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 850px" }}>
+        <PKHomeAbout />
+      </div>
 
       {/* 4. Four Core Governance & Trust Pillars */}
-      <PKWhyChooseUs />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 800px" }}>
+        <PKWhyChooseUs />
+      </div>
 
       {/* 5. Social Welfare & Community Support Programs */}
-      <PKProgramsSection programs={programs} />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 1200px" }}>
+        <PKProgramsSection programs={programs} />
+      </div>
 
       {/* 6. International Bridge of Hope */}
-      <PKInternationalBridge />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 650px" }}>
+        <PKInternationalBridge />
+      </div>
 
       {/* 7. Stories of Hope & Ground Field Dispatches */}
-      <PKHomeBlog posts={posts} />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 900px" }}>
+        <PKHomeBlog posts={posts} />
+      </div>
 
       {/* 8. Verified Beneficiary & Donor Testimonials */}
-      <PKTestimonials />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 480px" }}>
+        <PKTestimonials />
+      </div>
 
       {/* 9. Top FAQs & Accordion */}
-      <PKHomeFaqs faqs={faqs} />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 700px" }}>
+        <PKHomeFaqs faqs={faqs} />
+      </div>
 
       {/* 10. High-Conversion Zakat & Direct Giving CTA Banner */}
-      <PKDonationBanner />
+      <div className="cv-section" style={{ containIntrinsicSize: "auto 450px" }}>
+        <PKDonationBanner />
+      </div>
     </div>
   );
 }
