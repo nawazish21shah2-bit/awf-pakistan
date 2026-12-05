@@ -86,7 +86,6 @@ export function PKHeader() {
                 fill
                 className="object-contain"
                 sizes="48px"
-                priority
               />
             </div>
             <div className="flex flex-col">

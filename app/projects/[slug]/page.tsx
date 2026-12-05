@@ -93,7 +93,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           alt={project.title}
           fill
           className="object-cover opacity-20"
-          priority
+          sizes="100vw"
         />
 
         <div className="relative z-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">

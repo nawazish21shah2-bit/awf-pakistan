@@ -93,7 +93,7 @@ export default async function BlogDetailPage({ params }: Props) {
             alt={post.title}
             fill
             className="object-cover opacity-15"
-            priority
+            sizes="100vw"
           />
         )}
 
@@ -346,6 +346,7 @@ export default async function BlogDetailPage({ params }: Props) {
                             alt={rel.title}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform"
+                            sizes="64px"
                           />
                         </div>
                       )}
