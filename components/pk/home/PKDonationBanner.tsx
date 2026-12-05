@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MessageCircle, Heart, ShieldCheck } from "lucide-react";
 import { pkSite } from "@/data/pk/site";
 import { useI18n } from "@/lib/i18n/context";
+import { PKNavButton } from "@/components/pk/common/PKNavButton";
 
 export function PKDonationBanner() {
   const { t } = useI18n();
@@ -35,13 +36,14 @@ export function PKDonationBanner() {
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">
-              <Link
+              <PKNavButton
                 href="/donate"
+                loadingText="Opening Donation Form..."
                 className="inline-flex items-center gap-2 bg-accent hover:bg-accent-deep text-white font-bold px-7 py-3.5 rounded-full shadow-glow transition-transform hover:scale-105 active:scale-95 text-sm"
               >
                 <Heart className="w-4 h-4 fill-white" />
                 <span>Donate Now</span>
-              </Link>
+              </PKNavButton>
 
               <a
                 href={pkSite.whatsappHref}

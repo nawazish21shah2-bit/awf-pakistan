@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   description: "Official annual reports, statutory financial statements, and project impact evaluations for Arrahman Welfare Foundation Pakistan.",
 };
 
+export const revalidate = 60;
+
 type Props = {
   searchParams?: { year?: string; type?: string };
 };

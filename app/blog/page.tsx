@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: "Read the latest updates, field stories, and community impact reports from Arrahman Welfare Foundation across Pakistan.",
 };
 
+export const revalidate = 60;
+
 type Props = {
   searchParams?: { tag?: string };
 };

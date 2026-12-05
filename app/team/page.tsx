@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: "Meet the executive governance board, directors, and ground volunteer coordinators behind Arrahman Welfare Foundation Pakistan.",
 };
 
+export const revalidate = 60;
+
 const TEAM_IMAGES: Record<string, string> = {
   "abdul-hafeez-khan": "/images/awfca/team/abdul-hafeez-khan.png",
   "awais-riaz": "/images/awfca/team/awais-riaz.png",

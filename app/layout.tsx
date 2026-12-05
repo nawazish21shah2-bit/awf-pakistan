@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Manrope, Fraunces, Noto_Nastaliq_Urdu } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
@@ -5,6 +6,7 @@ import { PKHeader } from "@/components/pk/layout/PKHeader";
 import { PKFooter } from "@/components/pk/layout/PKFooter";
 import { ColorCustomizer } from "@/components/pk/layout/ColorCustomizer";
 import { PKOrganizationSchema } from "@/components/pk/seo/PKOrganizationSchema";
+import { NavigationProgressBar } from "@/components/pk/layout/NavigationProgressBar";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -87,6 +89,9 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} ${notoUrdu.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased text-foreground bg-background">
+        <Suspense fallback={null}>
+          <NavigationProgressBar />
+        </Suspense>
         <PKOrganizationSchema />
         <I18nProvider>
           <a

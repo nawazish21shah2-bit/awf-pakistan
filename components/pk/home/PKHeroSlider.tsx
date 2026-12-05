@@ -8,6 +8,7 @@ import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
 import { Heart, ArrowUpRight } from "lucide-react";
 import { heroSlides } from "@/data/pk/home";
 import { useI18n } from "@/lib/i18n/context";
+import { PKNavButton } from "@/components/pk/common/PKNavButton";
 import { cn } from "@/lib/cn";
 
 import "swiper/css";
@@ -127,21 +128,23 @@ export function PKHeroSlider() {
 
                   {/* Action Buttons */}
                   <div className="hero-slider__actions">
-                    <Link
+                    <PKNavButton
                       href={slide.donateUrl || "/donate"}
+                      loadingText={isUrdu ? "لوڈ ہو رہا ہے..." : "Opening..."}
                       className="hero-slider__btn-primary"
                     >
                       <Heart className="w-5 h-5 fill-white text-white" />
                       <span>{isUrdu ? "عطیہ کریں" : t("hero.donateBtn", "Donate Now")}</span>
-                    </Link>
+                    </PKNavButton>
 
-                    <Link
+                    <PKNavButton
                       href={slide.learnMoreHref || "/projects"}
+                      loadingText={isUrdu ? "لوڈ ہو رہا ہے..." : "Opening..."}
                       className="hero-slider__btn-secondary"
                     >
                       <span>{isUrdu ? "منصوبہ دیکھیں" : t("hero.projectsBtn", "Explore Project")}</span>
                       <ArrowUpRight className="w-4 h-4" />
-                    </Link>
+                    </PKNavButton>
                   </div>
                 </div>
               </div>

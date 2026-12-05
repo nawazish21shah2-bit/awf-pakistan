@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   description: "Explore Zakat-eligible humanitarian and welfare initiatives active across Pakistan, verified and delivered transparently on the ground.",
 };
 
+export const revalidate = 60;
+
 type Props = {
   searchParams?: { category?: string };
 };

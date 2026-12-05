@@ -43,7 +43,6 @@ export const PROJECT_IMAGES: Record<string, string> = {
   "fidyaa": "/images/awfca/projects/fidyaa.webp",
   "collective-qurbani-project": "/images/awfca/projects/qurbani.jpg",
   "eid-gift-hampers": "/images/awfca/projects/eid-gifts.jpg",
-  "gaza-dignity-kits": "/images/awfca/projects/gaza-dignity-kits.jpg",
   "helping-hands-campaign": "/images/awfca/projects/helping-hands.jpg",
 };
 
