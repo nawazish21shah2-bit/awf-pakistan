@@ -180,7 +180,7 @@ const fetchPKProgramBySlugCached = unstable_cache(
     assertSupabaseOk(error, "getPKProgramBySlug");
 
     if (data && data.length > 0) {
-      const resolved = resolveOverrides<Program>(data as Program[], PK_SITE_ID);
+      const resolved = resolveOverrides<Program>(data as unknown as Program[], PK_SITE_ID);
       if (resolved[0]) return resolved[0];
     }
 
@@ -205,7 +205,7 @@ const fetchPKRelatedProgramPoolCached = unstable_cache(
     assertSupabaseOk(error, "getPKRelatedProgramPool");
 
     if (data && data.length > 0) {
-      const resolved = resolveOverrides<Program>(data as Program[], PK_SITE_ID);
+      const resolved = resolveOverrides<Program>(data as unknown as Program[], PK_SITE_ID);
       if (resolved.length > 0) return resolved;
     }
     return fallbackPKPrograms;
@@ -254,7 +254,7 @@ const fetchPKImpactStatsCached = unstable_cache(
     if (!data || data.length === 0) {
       return fallbackImpactStats as unknown as AchievementCounter[];
     }
-    return data as AchievementCounter[];
+    return data as unknown as AchievementCounter[];
   },
   ["pk-impact-stats", PK_SITE_ID],
   { revalidate: REVALIDATE_SECONDS }
@@ -277,7 +277,10 @@ const fetchPKTeamCached = unstable_cache(
     if (!data || data.length === 0) {
       return fallbackPKTeam;
     }
-    const resolved = resolveOverrides<TeamMember>((data as TeamMember[]) || [], PK_SITE_ID);
+    const resolved = resolveOverrides<TeamMember>(
+      (data as unknown as TeamMember[]) || [],
+      PK_SITE_ID
+    );
     return resolved.length > 0 ? resolved : fallbackPKTeam;
   },
   ["pk-team", PK_SITE_ID],
@@ -305,7 +308,7 @@ const fetchPKFaqCategoriesCached = unstable_cache(
     if (!data || data.length === 0) {
       return [];
     }
-    return data as FaqCategory[];
+    return data as unknown as FaqCategory[];
   },
   ["pk-faq-categories", PK_SITE_ID],
   { revalidate: REVALIDATE_SECONDS }
@@ -341,7 +344,7 @@ const fetchPKFaqsCached = unstable_cache(
     }
 
     if (faqsRes.data && faqsRes.data.length > 0) {
-      return (faqsRes.data as FaqItem[]).map((f) => ({
+      return (faqsRes.data as unknown as FaqItem[]).map((f) => ({
         ...f,
         category_label: f.category_id
           ? catMap.get(f.category_id) || "General Questions"
@@ -382,7 +385,10 @@ const fetchPKReportsCached = unstable_cache(
     if (!data || data.length === 0) {
       return fallbackPKReports;
     }
-    const resolved = resolveOverrides<Report>((data as Report[]) || [], PK_SITE_ID);
+    const resolved = resolveOverrides<Report>(
+      (data as unknown as Report[]) || [],
+      PK_SITE_ID
+    );
     return resolved.length > 0 ? resolved : fallbackPKReports;
   },
   ["pk-reports", PK_SITE_ID],
@@ -471,7 +477,7 @@ const fetchPKPostBySlugCached = unstable_cache(
     assertSupabaseOk(error, "getPKPostBySlug");
 
     if (data && data.length > 0) {
-      const resolved = resolveOverrides<Post>(data as Post[], PK_SITE_ID);
+      const resolved = resolveOverrides<Post>(data as unknown as Post[], PK_SITE_ID);
       if (resolved[0]) return resolved[0];
     }
 
@@ -496,7 +502,7 @@ const fetchPKRelatedPostPoolCached = unstable_cache(
     assertSupabaseOk(error, "getPKRelatedPostPool");
 
     if (data && data.length > 0) {
-      const resolved = resolveOverrides<Post>(data as Post[], PK_SITE_ID);
+      const resolved = resolveOverrides<Post>(data as unknown as Post[], PK_SITE_ID);
       if (resolved.length > 0) return resolved;
     }
     return fallbackPKPosts;
