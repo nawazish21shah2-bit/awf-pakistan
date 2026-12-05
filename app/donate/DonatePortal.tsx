@@ -37,7 +37,7 @@ const currencySymbols: Record<Currency, string> = {
 function ProjectParamSync({
   onProjectChange,
 }: {
-  onProjectChange: (_project: string | null) => void;
+  onProjectChange: React.Dispatch<React.SetStateAction<string | null>>;
 }) {
   const searchParams = useSearchParams();
   const projectParam = searchParams.get("project");
