@@ -4,7 +4,6 @@ import { Heart, ArrowUpRight } from "lucide-react";
 import { heroSlides } from "@/data/pk/home";
 import enMessages from "@/messages/en.json";
 import { PKHeroSliderClient } from "./PKHeroSliderClient";
-import "@/app/styles/hero-slider.css";
 
 export function PKHeroSlider() {
   const firstSlide = heroSlides[0];
