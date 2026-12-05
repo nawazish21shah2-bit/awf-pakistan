@@ -4,6 +4,9 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const metadata: Metadata = {
   title: "Terms & Conditions | Arrahman Welfare Foundation Pakistan",
   description: "Terms & Conditions for Arrahman Welfare Foundation Pakistan.",
+  alternates: {
+    canonical: "/terms-and-conditions",
+  },
 };
 
 export default function TermsAndConditionsPage() {

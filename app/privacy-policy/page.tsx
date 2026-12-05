@@ -4,6 +4,9 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const metadata: Metadata = {
   title: "Privacy Policy | Arrahman Welfare Foundation Pakistan",
   description: "Privacy Policy for Arrahman Welfare Foundation Pakistan.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

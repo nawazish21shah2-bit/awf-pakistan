@@ -4,6 +4,9 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const metadata: Metadata = {
   title: "Donation Policy | Arrahman Welfare Foundation Pakistan",
   description: "Donation Policy for Arrahman Welfare Foundation Pakistan.",
+  alternates: {
+    canonical: "/donation-policy",
+  },
 };
 
 export default function DonationPolicyPage() {

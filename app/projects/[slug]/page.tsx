@@ -41,6 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${project.title} | AWF Pakistan`,
     description: summaryText,
+    alternates: {
+      canonical: `/projects/${params.slug}`,
+    },
   };
 }
 

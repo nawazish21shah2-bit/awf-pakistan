@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PKHeroSlider } from "@/components/pk/home/PKHeroSlider";
 import { PKImpactStats } from "@/components/pk/home/PKImpactStats";
 import { PKProgramsSection } from "@/components/pk/home/PKProgramsSection";
@@ -16,6 +17,12 @@ import {
 } from "@/lib/queries";
 
 export const revalidate = 60; // ISR 60 seconds
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default async function HomePage() {
   const [stats, programs, posts, faqs] = await Promise.all([

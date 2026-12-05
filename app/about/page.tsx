@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   title: "About Us | Arrahman Welfare Foundation Pakistan",
   description:
     "Learn about Arrahman Welfare Foundation Pakistan, our mission to combat poverty, 100% Zakat Tamleek compliance, SECP registration, and our strategic governance partnership with AWF Canada.",
+  alternates: {
+    canonical: "/about",
+  },
   openGraph: {
     title: "About Us | Arrahman Welfare Foundation Pakistan",
     description:

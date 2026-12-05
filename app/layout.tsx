@@ -40,9 +40,6 @@ export const metadata: Metadata = {
     "SECP Registered NGO"
   ],
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://awf-pakistan.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",

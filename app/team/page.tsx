@@ -7,6 +7,9 @@ import { getPKTeam } from "@/lib/queries";
 export const metadata: Metadata = {
   title: "Our Leadership & Field Team | AWF Pakistan",
   description: "Meet the executive governance board, directors, and ground volunteer coordinators behind Arrahman Welfare Foundation Pakistan.",
+  alternates: {
+    canonical: "/team",
+  },
 };
 
 export const revalidate = 60;
