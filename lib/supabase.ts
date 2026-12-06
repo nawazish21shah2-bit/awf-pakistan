@@ -1,16 +1,27 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://jgglinfqwodsmtodsqus.supabase.co";
-const DEFAULT_SERVICE_ROLE_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnZ2xpbmZxd29kc210b2RzcXVzIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDM2NDM2MywiZXhwIjoyMDk5OTQwMzYzfQ.cJvI40bM1qF-xkTNOtS2zBYl2EzH9n92BJCPepsDeE4";
+if (typeof window !== "undefined") {
+  throw new Error(
+    "lib/supabase.ts uses SUPABASE_SERVICE_ROLE_KEY and must only be used on the server."
+  );
+}
 
-const key =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  DEFAULT_SERVICE_ROLE_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "";
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-export const supabase = createClient(url, key, {
+if (!url || !serviceRoleKey) {
+  const missing = [
+    !url && "NEXT_PUBLIC_SUPABASE_URL",
+    !serviceRoleKey && "SUPABASE_SERVICE_ROLE_KEY",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  throw new Error(
+    `Missing required Supabase server environment variable(s): ${missing}. Set them in .env.local (local) or Vercel Project Settings (production).`
+  );
+}
+
+export const supabase = createClient(url, serviceRoleKey, {
   auth: {
     persistSession: false,
     autoRefreshToken: false,

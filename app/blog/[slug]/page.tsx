@@ -14,16 +14,19 @@ import {
   MessageCircle,
   Folder,
 } from "lucide-react";
-import { getPKPostBySlug, getPKPosts, getRelatedPKPosts } from "@/lib/queries";
+import { getPKPostBySlug, getPKPostSitemapEntries, getRelatedPKPosts } from "@/lib/queries";
 import { pkSite } from "@/data/pk/site";
+import { getSiteUrl } from "@/lib/site-url";
 
 type Props = {
   params: { slug: string };
 };
 
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   try {
-    const posts = await getPKPosts();
+    const posts = await getPKPostSitemapEntries();
     return posts.map((p) => ({ slug: p.slug }));
   } catch {
     return [];
@@ -37,6 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} | AWF Pakistan`,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blog/${params.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -46,13 +52,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogDetailPage({ params }: Props) {
-  const post = await getPKPostBySlug(params.slug);
+  const [post, relatedPosts] = await Promise.all([
+    getPKPostBySlug(params.slug),
+    getRelatedPKPosts(params.slug),
+  ]);
 
   if (!post) {
     notFound();
   }
-
-  const relatedPosts = await getRelatedPKPosts(post.slug);
   const body = (post.body || {}) as any;
 
   const openingParas: string[] = Array.isArray(body?.opening) ? body.opening : [];
@@ -76,7 +83,7 @@ export default async function BlogDetailPage({ params }: Props) {
       })
     : "Recent Dispatch";
 
-  const shareUrl = `https://arrahmanwelfare.org/blog/${post.slug}`;
+  const shareUrl = `${getSiteUrl()}/blog/${post.slug}`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(post.title);
 
@@ -91,7 +98,7 @@ export default async function BlogDetailPage({ params }: Props) {
             alt={post.title}
             fill
             className="object-cover opacity-15"
-            priority
+            sizes="100vw"
           />
         )}
 
@@ -344,6 +351,7 @@ export default async function BlogDetailPage({ params }: Props) {
                             alt={rel.title}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform"
+                            sizes="64px"
                           />
                         </div>
                       )}

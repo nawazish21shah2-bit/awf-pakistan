@@ -1,14 +1,9 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
 import { MessageCircle, Heart, ShieldCheck } from "lucide-react";
 import { pkSite } from "@/data/pk/site";
-import { useI18n } from "@/lib/i18n/context";
+import enMessages from "@/messages/en.json";
 
 export function PKDonationBanner() {
-  const { t } = useI18n();
-
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,7 +15,7 @@ export function PKDonationBanner() {
           <div className="relative z-10 max-w-2xl space-y-6">
             <div className="inline-flex items-center gap-2 bg-white/10 text-accent-soft px-3 py-1 rounded-full text-xs font-bold border border-white/20">
               <ShieldCheck className="w-4 h-4" />
-              <span>{t("sections.zakatNoticeTitle", "100% Zakat Policy")}</span>
+              <span>{enMessages.sections.zakatNoticeTitle}</span>
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-display font-bold text-white leading-tight">
@@ -28,10 +23,7 @@ export function PKDonationBanner() {
             </h2>
 
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              {t(
-                "sections.zakatNoticeText",
-                "Your Zakat is delivered directly to verified deserving families and students in full compliance with Islamic principles."
-              )}
+              {enMessages.sections.zakatNoticeText}
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">

@@ -61,7 +61,6 @@ export function PKProgramsSection({ programs }: PKProgramsSectionProps) {
                 fill
                 className="object-cover object-center hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </div>

@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Frequently Asked Questions | Arrahman Welfare Foundation Pakistan",
   description:
     "Get clear, verified answers regarding Zakat eligibility, foreign currency contributions, SECP compliance, project governance, and tax deduction receipts in Pakistan.",
+  alternates: {
+    canonical: "/faqs",
+  },
   openGraph: {
     title: "Frequently Asked Questions | AWF Pakistan",
     description:

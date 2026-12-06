@@ -1,5 +1,15 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { supabase } from "./supabase";
-import type { Program, AchievementCounter, TeamMember, FaqItem, FaqCategory, Report, Post } from "@/types/cms";
+import type {
+  Program,
+  AchievementCounter,
+  TeamMember,
+  FaqItem,
+  FaqCategory,
+  Report,
+  Post,
+} from "@/types/cms";
 import { pkFaqs } from "@/data/pk/faqs";
 import { fallbackImpactStats } from "@/data/pk/home";
 import {
@@ -11,17 +21,59 @@ import {
 import { PK_SITE_ID, CA_SITE_ID } from "./constants";
 export { PK_SITE_ID, CA_SITE_ID };
 
+const REVALIDATE_SECONDS = 60;
+
+const PROGRAM_LIST_COLS =
+  "id,site_id,override_of_id,slug,category,title,image_url,featured_image_url,summary,sort_order,status_badge:body->>status_badge";
+const PROGRAM_DETAIL_COLS =
+  "id,site_id,override_of_id,slug,category,title,image_url,featured_image_url,summary,body,sort_order";
+const PROGRAM_RELATED_COLS =
+  "id,site_id,override_of_id,slug,category,title,image_url,featured_image_url,sort_order";
+const PROGRAM_SLUGS_COLS = "id,site_id,override_of_id,slug,sort_order";
+
+const COUNTER_COLS =
+  "id,site_id,override_of_id,key,label,value,prefix,suffix,description,sort_order";
+const TEAM_COLS =
+  "id,site_id,override_of_id,slug,name,role,bio,image_url,sort_order";
+const FAQ_CAT_COLS = "id,site_id,override_of_id,label,sort_order";
+const FAQ_ITEM_COLS =
+  "id,site_id,override_of_id,category_id,question,answer,placement,sort_order";
+const REPORT_COLS =
+  "id,site_id,override_of_id,year,report_type,title,cover_image_url,pdf_url,external_url,description,sort_order";
+
+const POST_LIST_COLS =
+  "id,site_id,override_of_id,slug,title,excerpt,published_at,image_url,tags,sort_order,body_tags:body->tags";
+const POST_DETAIL_COLS =
+  "id,site_id,override_of_id,slug,title,excerpt,published_at,image_url,body,tags,sort_order";
+const POST_RELATED_COLS =
+  "id,site_id,override_of_id,slug,title,published_at,image_url,sort_order";
+const POST_SITEMAP_COLS =
+  "id,site_id,override_of_id,slug,published_at,sort_order";
+
+function assertSupabaseOk(
+  error: { message: string } | null,
+  context: string
+): void {
+  if (error) {
+    throw new Error(`[${context}] Supabase query failed: ${error.message}`);
+  }
+}
+
 /**
  * Helper to resolve records with site overrides.
  * Populates base shared records (site_id = null) and overrides or supplements with site-specific records (site_id = PK_SITE_ID).
  */
-function resolveOverrides<T extends { id: string; slug?: string; site_id: string | null; override_of_id?: string | null; sort_order?: number }>(
-  items: T[],
-  siteId: string
-): T[] {
+function resolveOverrides<
+  T extends {
+    id: string;
+    slug?: string;
+    site_id: string | null;
+    override_of_id?: string | null;
+    sort_order?: number;
+  },
+>(items: T[], siteId: string): T[] {
   const map = new Map<string, T>();
 
-  // 1. First populate with shared base records
   for (const item of items) {
     const key = item.slug || item.id;
     if (item.site_id !== siteId) {
@@ -29,7 +81,6 @@ function resolveOverrides<T extends { id: string; slug?: string; site_id: string
     }
   }
 
-  // 2. Override or supplement with site-specific records
   for (const item of items) {
     if (item.site_id === siteId) {
       if (item.override_of_id) {
@@ -44,60 +95,133 @@ function resolveOverrides<T extends { id: string; slug?: string; site_id: string
   return result.sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 }
 
-/**
- * Retrieves all published programs active for Pakistan (site_id is null or site_id === PK_SITE_ID).
- * Directly sourced from the CMS database with fallback to curated programs.
- */
-export async function getPKPrograms(): Promise<Program[]> {
-  try {
+type ProgramListRow = Omit<Program, "body"> & { status_badge?: string | null };
+type PostListRow = Omit<Post, "body"> & { body_tags?: string[] | null };
+
+// Note: all unstable_cache callbacks throw on Supabase error so Next.js never
+// caches a failed response in the Data Cache or overwrites valid ISR HTML with
+// an empty page or false 404.
+const fetchPKProgramsCached = unstable_cache(
+  async (): Promise<Program[]> => {
     const { data, error } = await supabase
       .from("programs")
-      .select("*")
+      .select(PROGRAM_LIST_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
       .order("sort_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
-      if (error) console.warn("[getPKPrograms] Notice:", error.message);
+    assertSupabaseOk(error, "getPKPrograms");
+
+    if (!data || data.length === 0) {
       return fallbackPKPrograms;
     }
-    const resolved = resolveOverrides<Program>((data as Program[]) || [], PK_SITE_ID);
+
+    const mapped = (data as unknown as ProgramListRow[]).map((row) => ({
+      ...row,
+      body: row.status_badge ? { status_badge: row.status_badge } : undefined,
+    })) as Program[];
+
+    const resolved = resolveOverrides<Program>(mapped, PK_SITE_ID);
     return resolved.length > 0 ? resolved : fallbackPKPrograms;
-  } catch (err) {
-    console.warn("[getPKPrograms] Exception, using fallback:", err);
-    return fallbackPKPrograms;
-  }
-}
+  },
+  ["pk-programs", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-export async function getPKProgramBySlug(slug: string): Promise<Program | null> {
-  try {
-    const programs = await getPKPrograms();
-    const found = programs.find((p) => p.slug === slug);
-    if (found) return found;
+export const getPKPrograms = cache(fetchPKProgramsCached);
 
-    // Direct DB lookup attempt
-    const { data } = await supabase
+const fetchPKProgramSlugsCached = unstable_cache(
+  async (): Promise<Array<{ slug: string }>> => {
+    const { data, error } = await supabase
       .from("programs")
-      .select("*")
-      .eq("slug", slug)
+      .select(PROGRAM_SLUGS_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
-      .maybeSingle();
+      .order("sort_order", { ascending: true });
 
-    if (data) return data as Program;
+    assertSupabaseOk(error, "getPKProgramSlugs");
+
+    if (!data || data.length === 0) {
+      return fallbackPKPrograms.map((p) => ({ slug: p.slug }));
+    }
+
+    const resolved = resolveOverrides(
+      data as Array<{
+        id: string;
+        slug: string;
+        site_id: string | null;
+        override_of_id?: string | null;
+        sort_order?: number;
+      }>,
+      PK_SITE_ID
+    );
+    return resolved.length > 0
+      ? resolved.map((p) => ({ slug: p.slug }))
+      : fallbackPKPrograms.map((p) => ({ slug: p.slug }));
+  },
+  ["pk-program-slugs", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKProgramSlugs = cache(fetchPKProgramSlugsCached);
+
+const fetchPKProgramBySlugCached = unstable_cache(
+  async (slug: string): Promise<Program | null> => {
+    const { data, error } = await supabase
+      .from("programs")
+      .select(PROGRAM_DETAIL_COLS)
+      .eq("slug", slug)
+      .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
+      .eq("status", "published")
+      .is("deleted_at", null);
+
+    assertSupabaseOk(error, "getPKProgramBySlug");
+
+    if (data && data.length > 0) {
+      const resolved = resolveOverrides<Program>(data as unknown as Program[], PK_SITE_ID);
+      if (resolved[0]) return resolved[0];
+    }
 
     return fallbackPKPrograms.find((p) => p.slug === slug) || null;
-  } catch (err) {
-    console.warn("[getPKProgramBySlug] Error:", err);
-    return fallbackPKPrograms.find((p) => p.slug === slug) || null;
-  }
-}
+  },
+  ["pk-program-by-slug", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-export async function getRelatedPKPrograms(currentSlug: string, category?: string): Promise<Program[]> {
-  const all = await getPKPrograms();
-  return all
+export const getPKProgramBySlug = cache(fetchPKProgramBySlugCached);
+
+const fetchPKRelatedProgramPoolCached = unstable_cache(
+  async (): Promise<Program[]> => {
+    const { data, error } = await supabase
+      .from("programs")
+      .select(PROGRAM_RELATED_COLS)
+      .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .order("sort_order", { ascending: true });
+
+    assertSupabaseOk(error, "getPKRelatedProgramPool");
+
+    if (data && data.length > 0) {
+      const resolved = resolveOverrides<Program>(data as unknown as Program[], PK_SITE_ID);
+      if (resolved.length > 0) return resolved;
+    }
+    return fallbackPKPrograms;
+  },
+  ["pk-related-program-pool", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKRelatedProgramPool = cache(fetchPKRelatedProgramPoolCached);
+
+export function selectRelatedPKPrograms(
+  pool: Program[],
+  currentSlug: string,
+  category?: string
+): Program[] {
+  return pool
     .filter((p) => p.slug !== currentSlug)
     .sort((a, b) => {
       if (category && a.category === category && b.category !== category) return -1;
@@ -107,102 +231,112 @@ export async function getRelatedPKPrograms(currentSlug: string, category?: strin
     .slice(0, 3);
 }
 
-/**
- * Retrieves all published achievement / impact counters for Pakistan.
- */
-export async function getPKImpactStats(): Promise<AchievementCounter[]> {
-  try {
+export async function getRelatedPKPrograms(
+  currentSlug: string,
+  category?: string
+): Promise<Program[]> {
+  const pool = await getPKRelatedProgramPool();
+  return selectRelatedPKPrograms(pool, currentSlug, category);
+}
+
+const fetchPKImpactStatsCached = unstable_cache(
+  async (): Promise<AchievementCounter[]> => {
     const { data, error } = await supabase
       .from("achievement_counters")
-      .select("*")
+      .select(COUNTER_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
       .order("sort_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    assertSupabaseOk(error, "getPKImpactStats");
+
+    if (!data || data.length === 0) {
       return fallbackImpactStats as unknown as AchievementCounter[];
     }
-    return (data as AchievementCounter[]) || (fallbackImpactStats as unknown as AchievementCounter[]);
-  } catch (err) {
-    console.warn("[getPKImpactStats] Exception, using fallback:", err);
-    return fallbackImpactStats as unknown as AchievementCounter[];
-  }
-}
+    return data as unknown as AchievementCounter[];
+  },
+  ["pk-impact-stats", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-/**
- * Retrieves all published team members for Pakistan.
- */
-export async function getPKTeam(): Promise<TeamMember[]> {
-  try {
+export const getPKImpactStats = cache(fetchPKImpactStatsCached);
+
+const fetchPKTeamCached = unstable_cache(
+  async (): Promise<TeamMember[]> => {
     const { data, error } = await supabase
       .from("team_members")
-      .select("*")
+      .select(TEAM_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
       .order("sort_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    assertSupabaseOk(error, "getPKTeam");
+
+    if (!data || data.length === 0) {
       return fallbackPKTeam;
     }
-    const resolved = resolveOverrides<TeamMember>((data as TeamMember[]) || [], PK_SITE_ID);
+    const resolved = resolveOverrides<TeamMember>(
+      (data as unknown as TeamMember[]) || [],
+      PK_SITE_ID
+    );
     return resolved.length > 0 ? resolved : fallbackPKTeam;
-  } catch (err) {
-    console.warn("[getPKTeam] Exception, using fallback:", err);
-    return fallbackPKTeam;
-  }
-}
+  },
+  ["pk-team", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKTeam = cache(fetchPKTeamCached);
 
 export async function getCALeadershipTeam(): Promise<TeamMember[]> {
   return getPKTeam();
 }
 
-/**
- * Retrieves all FAQ categories active for Pakistan.
- */
-export async function getPKFaqCategories(): Promise<FaqCategory[]> {
-  try {
+const fetchPKFaqCategoriesCached = unstable_cache(
+  async (): Promise<FaqCategory[]> => {
     const { data, error } = await supabase
       .from("faq_categories")
-      .select("*")
+      .select(FAQ_CAT_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
       .order("sort_order", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    assertSupabaseOk(error, "getPKFaqCategories");
+
+    if (!data || data.length === 0) {
       return [];
     }
-    return (data as FaqCategory[]) || [];
-  } catch (err) {
-    console.warn("[getPKFaqCategories] Exception:", err);
-    return [];
-  }
-}
+    return data as unknown as FaqCategory[];
+  },
+  ["pk-faq-categories", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-/**
- * Retrieves all published FAQs for Pakistan from the CMS.
- * Gracefully falls back to curated pkFaqs if database returns empty.
- */
-export async function getPKFaqs(): Promise<FaqItem[]> {
-  try {
+export const getPKFaqCategories = cache(fetchPKFaqCategoriesCached);
+
+const fetchPKFaqsCached = unstable_cache(
+  async (): Promise<FaqItem[]> => {
     const [faqsRes, catsRes] = await Promise.all([
       supabase
         .from("faq_items")
-        .select("*")
+        .select(FAQ_ITEM_COLS)
         .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
         .eq("status", "published")
         .is("deleted_at", null)
         .order("sort_order", { ascending: true }),
       supabase
         .from("faq_categories")
-        .select("*")
+        .select(FAQ_CAT_COLS)
         .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
         .eq("status", "published")
         .is("deleted_at", null)
         .order("sort_order", { ascending: true }),
     ]);
+
+    assertSupabaseOk(faqsRes.error, "getPKFaqs:faq_items");
+    assertSupabaseOk(catsRes.error, "getPKFaqs:faq_categories");
 
     const catMap = new Map<string, string>();
     if (catsRes.data) {
@@ -210,13 +344,14 @@ export async function getPKFaqs(): Promise<FaqItem[]> {
     }
 
     if (faqsRes.data && faqsRes.data.length > 0) {
-      return faqsRes.data.map((f) => ({
+      return (faqsRes.data as unknown as FaqItem[]).map((f) => ({
         ...f,
-        category_label: f.category_id ? catMap.get(f.category_id) || "General Questions" : "General Questions",
+        category_label: f.category_id
+          ? catMap.get(f.category_id) || "General Questions"
+          : "General Questions",
       }));
     }
 
-    // Fallback if DB returns no FAQs
     return pkFaqs.map((f, idx) => ({
       id: f.id,
       site_id: PK_SITE_ID,
@@ -228,96 +363,157 @@ export async function getPKFaqs(): Promise<FaqItem[]> {
       status: "published" as const,
       sort_order: idx,
     }));
-  } catch (err) {
-    console.warn("[getPKFaqs] Exception, using pkFaqs:", err);
-    return pkFaqs.map((f, idx) => ({
-      id: f.id,
-      site_id: PK_SITE_ID,
-      category_id: null,
-      category_label: f.category,
-      question: f.question,
-      answer: f.answer,
-      placement: "page",
-      status: "published" as const,
-      sort_order: idx,
-    }));
-  }
-}
+  },
+  ["pk-faqs", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-/**
- * Retrieves all published annual & financial impact reports for Pakistan.
- */
-export async function getPKReports(): Promise<Report[]> {
-  try {
+export const getPKFaqs = cache(fetchPKFaqsCached);
+
+const fetchPKReportsCached = unstable_cache(
+  async (): Promise<Report[]> => {
     const { data, error } = await supabase
       .from("reports")
-      .select("*")
+      .select(REPORT_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
       .order("year", { ascending: false });
 
-    if (error || !data || data.length === 0) {
+    assertSupabaseOk(error, "getPKReports");
+
+    if (!data || data.length === 0) {
       return fallbackPKReports;
     }
-    const resolved = resolveOverrides<Report>((data as Report[]) || [], PK_SITE_ID);
+    const resolved = resolveOverrides<Report>(
+      (data as unknown as Report[]) || [],
+      PK_SITE_ID
+    );
     return resolved.length > 0 ? resolved : fallbackPKReports;
-  } catch (err) {
-    console.warn("[getPKReports] Exception, using fallback:", err);
-    return fallbackPKReports;
-  }
-}
+  },
+  ["pk-reports", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-/**
- * Retrieves all published field dispatches, stories, and news for Pakistan.
- */
-export async function getPKPosts(): Promise<Post[]> {
-  try {
+export const getPKReports = cache(fetchPKReportsCached);
+
+const fetchPKPostsCached = unstable_cache(
+  async (): Promise<Post[]> => {
     const { data, error } = await supabase
       .from("posts")
-      .select("*")
+      .select(POST_LIST_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
       .order("published_at", { ascending: false, nullsFirst: false });
 
-    if (error || !data || data.length === 0) {
+    assertSupabaseOk(error, "getPKPosts");
+
+    if (!data || data.length === 0) {
       return fallbackPKPosts;
     }
-    const resolved = resolveOverrides<Post>((data as Post[]) || [], PK_SITE_ID);
+
+    const mapped = (data as unknown as PostListRow[]).map((row) => ({
+      ...row,
+      body: Array.isArray(row.body_tags) ? { tags: row.body_tags } : undefined,
+    })) as Post[];
+
+    const resolved = resolveOverrides<Post>(mapped, PK_SITE_ID);
     return resolved.length > 0 ? resolved : fallbackPKPosts;
-  } catch (err) {
-    console.warn("[getPKPosts] Exception, using fallback:", err);
-    return fallbackPKPosts;
-  }
-}
+  },
+  ["pk-posts", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
 
-export async function getPKPostBySlug(slug: string): Promise<Post | null> {
-  try {
-    const posts = await getPKPosts();
-    const found = posts.find((p) => p.slug === slug);
-    if (found) return found;
+export const getPKPosts = cache(fetchPKPostsCached);
 
-    // Direct DB lookup attempt
-    const { data } = await supabase
+const fetchPKPostSitemapEntriesCached = unstable_cache(
+  async (): Promise<Array<{ slug: string; published_at: string | null }>> => {
+    const { data, error } = await supabase
       .from("posts")
-      .select("*")
-      .eq("slug", slug)
+      .select(POST_SITEMAP_COLS)
       .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
       .eq("status", "published")
       .is("deleted_at", null)
-      .maybeSingle();
+      .order("published_at", { ascending: false, nullsFirst: false });
 
-    if (data) return data as Post;
+    assertSupabaseOk(error, "getPKPostSitemapEntries");
+
+    if (!data || data.length === 0) {
+      return fallbackPKPosts.map((p) => ({ slug: p.slug, published_at: p.published_at }));
+    }
+
+    const resolved = resolveOverrides(
+      data as Array<{
+        id: string;
+        slug: string;
+        published_at: string | null;
+        site_id: string | null;
+        override_of_id?: string | null;
+        sort_order?: number;
+      }>,
+      PK_SITE_ID
+    );
+    return resolved.length > 0
+      ? resolved.map((p) => ({ slug: p.slug, published_at: p.published_at }))
+      : fallbackPKPosts.map((p) => ({ slug: p.slug, published_at: p.published_at }));
+  },
+  ["pk-post-sitemap", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKPostSitemapEntries = cache(fetchPKPostSitemapEntriesCached);
+
+const fetchPKPostBySlugCached = unstable_cache(
+  async (slug: string): Promise<Post | null> => {
+    const { data, error } = await supabase
+      .from("posts")
+      .select(POST_DETAIL_COLS)
+      .eq("slug", slug)
+      .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
+      .eq("status", "published")
+      .is("deleted_at", null);
+
+    assertSupabaseOk(error, "getPKPostBySlug");
+
+    if (data && data.length > 0) {
+      const resolved = resolveOverrides<Post>(data as unknown as Post[], PK_SITE_ID);
+      if (resolved[0]) return resolved[0];
+    }
 
     return fallbackPKPosts.find((p) => p.slug === slug) || null;
-  } catch (err) {
-    console.warn("[getPKPostBySlug] Exception:", err);
-    return fallbackPKPosts.find((p) => p.slug === slug) || null;
-  }
-}
+  },
+  ["pk-post-by-slug", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKPostBySlug = cache(fetchPKPostBySlugCached);
+
+const fetchPKRelatedPostPoolCached = unstable_cache(
+  async (): Promise<Post[]> => {
+    const { data, error } = await supabase
+      .from("posts")
+      .select(POST_RELATED_COLS)
+      .or(`site_id.is.null,site_id.eq.${PK_SITE_ID}`)
+      .eq("status", "published")
+      .is("deleted_at", null)
+      .order("published_at", { ascending: false, nullsFirst: false });
+
+    assertSupabaseOk(error, "getPKRelatedPostPool");
+
+    if (data && data.length > 0) {
+      const resolved = resolveOverrides<Post>(data as unknown as Post[], PK_SITE_ID);
+      if (resolved.length > 0) return resolved;
+    }
+    return fallbackPKPosts;
+  },
+  ["pk-related-post-pool", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKRelatedPostPool = cache(fetchPKRelatedPostPoolCached);
 
 export async function getRelatedPKPosts(currentSlug: string): Promise<Post[]> {
-  const all = await getPKPosts();
-  return all.filter((p) => p.slug !== currentSlug).slice(0, 3);
+  const pool = await getPKRelatedPostPool();
+  return pool.filter((p) => p.slug !== currentSlug).slice(0, 3);
 }

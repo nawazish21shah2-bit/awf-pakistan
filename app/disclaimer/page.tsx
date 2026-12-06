@@ -4,6 +4,9 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const metadata: Metadata = {
   title: "Legal Disclaimer | Arrahman Welfare Foundation Pakistan",
   description: "Legal Disclaimer for Arrahman Welfare Foundation Pakistan.",
+  alternates: {
+    canonical: "/disclaimer",
+  },
 };
 
 export default function LegalDisclaimerPage() {

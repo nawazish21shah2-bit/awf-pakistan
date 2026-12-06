@@ -1,13 +1,15 @@
+import { getSiteUrl } from "@/lib/site-url";
 import { pkSite } from "@/data/pk/site";
 
 export function PKOrganizationSchema() {
+  const siteUrl = getSiteUrl();
   const schema = {
     "@context": "https://schema.org",
     "@type": "NGO",
     "name": "Arrahman Welfare Foundation Pakistan",
     "alternateName": "AWF Pakistan",
-    "url": "https://awf-pakistan.vercel.app",
-    "logo": "https://awf-pakistan.vercel.app/images/awf-logo.png",
+    "url": siteUrl,
+    "logo": `${siteUrl}/images/awf-logo.png`,
     "description": "Registered welfare organization in Pakistan (Reg. No. PB-7811715682944788) providing Zakat-eligible food aid, educational scholarships, marriage support, and clean water.",
     "identifier": "PB-7811715682944788",
     "address": {

@@ -1,10 +1,8 @@
-"use client";
-
 import React from "react";
 import { MapPin, Users, HeartHandshake, Award } from "lucide-react";
 import type { AchievementCounter } from "@/types/cms";
 import { fallbackImpactStats } from "@/data/pk/home";
-import { useI18n } from "@/lib/i18n/context";
+import enMessages from "@/messages/en.json";
 
 const iconMap: Record<string, React.ElementType> = {
   districts_reached: MapPin,
@@ -14,7 +12,6 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function PKImpactStats({ stats }: { stats?: AchievementCounter[] }) {
-  const { t } = useI18n();
   const displayStats = stats && stats.length >= 4 ? stats : fallbackImpactStats;
 
   return (
@@ -22,10 +19,10 @@ export function PKImpactStats({ stats }: { stats?: AchievementCounter[] }) {
       <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-6 md:p-8">
         <div className="text-center max-w-xl mx-auto mb-6">
           <span className="text-accent text-xs font-bold uppercase tracking-wider">
-            {t("sections.impactEyebrow", "Measurable Change")}
+            {enMessages.sections.impactEyebrow}
           </span>
           <h2 className="text-xl md:text-2xl font-display font-bold text-primary mt-1">
-            {t("sections.impactTitle", "Our Verified Field Impact")}
+            {enMessages.sections.impactTitle}
           </h2>
         </div>
 

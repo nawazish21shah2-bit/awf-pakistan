@@ -1,11 +1,16 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Manrope, Fraunces, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Manrope, Fraunces } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { PKHeader } from "@/components/pk/layout/PKHeader";
 import { PKFooter } from "@/components/pk/layout/PKFooter";
 import { ColorCustomizer } from "@/components/pk/layout/ColorCustomizer";
 import { PKOrganizationSchema } from "@/components/pk/seo/PKOrganizationSchema";
+import { NavigationProgressBar } from "@/components/pk/layout/NavigationProgressBar";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+
+const siteUrl = getSiteUrl();
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -16,13 +21,6 @@ const manrope = Manrope({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  display: "swap",
-});
-
-const notoUrdu = Noto_Nastaliq_Urdu({
-  subsets: ["arabic"],
-  variable: "--font-noto-urdu",
-  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -44,10 +42,7 @@ export const metadata: Metadata = {
     "Education Scholarships",
     "SECP Registered NGO"
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://awf-pakistan.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
@@ -55,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: "https://awf-pakistan.vercel.app",
+    url: siteUrl,
     siteName: "Arrahman Welfare Foundation Pakistan",
     title: "Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
     description: "Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
@@ -85,8 +80,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} ${notoUrdu.variable} h-full`}>
+    <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased text-foreground bg-background">
+        <Suspense fallback={null}>
+          <NavigationProgressBar />
+        </Suspense>
         <PKOrganizationSchema />
         <I18nProvider>
           <a

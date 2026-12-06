@@ -29,7 +29,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-manrope)", "Manrope", "system-ui", "sans-serif"],
         display: ["var(--font-fraunces)", "Fraunces", "Georgia", "serif"],
-        urdu: ["var(--font-noto-urdu)", "Noto Nastaliq Urdu", "serif"],
+        urdu: ["Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Tahoma", "serif"],
       },
       boxShadow: {
         soft: "0 18px 50px color-mix(in srgb, var(--color-primary) 8%, transparent)",

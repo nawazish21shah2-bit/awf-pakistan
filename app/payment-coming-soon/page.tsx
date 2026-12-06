@@ -7,6 +7,9 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Online Payments Launching Soon | AWF Pakistan",
   description: "Card payment integration is launching soon for AWF Pakistan. Bank transfer and WhatsApp giving are currently active.",
+  alternates: {
+    canonical: "/payment-coming-soon",
+  },
 };
 
 export default function PaymentComingSoonPage() {

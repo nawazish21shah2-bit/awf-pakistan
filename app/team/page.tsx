@@ -7,7 +7,12 @@ import { getPKTeam } from "@/lib/queries";
 export const metadata: Metadata = {
   title: "Our Leadership & Field Team | AWF Pakistan",
   description: "Meet the executive governance board, directors, and ground volunteer coordinators behind Arrahman Welfare Foundation Pakistan.",
+  alternates: {
+    canonical: "/team",
+  },
 };
+
+export const revalidate = 60;
 
 const TEAM_IMAGES: Record<string, string> = {
   "abdul-hafeez-khan": "/images/awfca/team/abdul-hafeez-khan.png",
@@ -94,7 +99,7 @@ export default async function TeamPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {directors.map((member) => {
+            {directors.map((member, idx) => {
               const imageSrc = resolveMemberImage(member);
               return (
                 <article
@@ -110,7 +115,7 @@ export default async function TeamPage() {
                         fill
                         className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        priority
+                        priority={idx === 0}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-muted/30">
