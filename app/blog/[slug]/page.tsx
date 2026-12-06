@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getPKPostBySlug, getPKPostSitemapEntries, getRelatedPKPosts } from "@/lib/queries";
 import { pkSite } from "@/data/pk/site";
+import { getSiteUrl } from "@/lib/site-url";
 
 type Props = {
   params: { slug: string };
@@ -82,7 +83,7 @@ export default async function BlogDetailPage({ params }: Props) {
       })
     : "Recent Dispatch";
 
-  const shareUrl = `https://arrahmanwelfare.org/blog/${post.slug}`;
+  const shareUrl = `${getSiteUrl()}/blog/${post.slug}`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(post.title);
 

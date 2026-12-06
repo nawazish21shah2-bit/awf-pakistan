@@ -7,7 +7,10 @@ import { PKFooter } from "@/components/pk/layout/PKFooter";
 import { ColorCustomizer } from "@/components/pk/layout/ColorCustomizer";
 import { PKOrganizationSchema } from "@/components/pk/seo/PKOrganizationSchema";
 import { NavigationProgressBar } from "@/components/pk/layout/NavigationProgressBar";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+
+const siteUrl = getSiteUrl();
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -39,7 +42,7 @@ export const metadata: Metadata = {
     "Education Scholarships",
     "SECP Registered NGO"
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://awf-pakistan.vercel.app"),
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
@@ -47,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: "https://awf-pakistan.vercel.app",
+    url: siteUrl,
     siteName: "Arrahman Welfare Foundation Pakistan",
     title: "Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
     description: "Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",

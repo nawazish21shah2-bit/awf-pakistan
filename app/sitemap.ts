@@ -1,10 +1,11 @@
 import { MetadataRoute } from "next";
 import { getPKProgramSlugs, getPKPostSitemapEntries } from "@/lib/queries";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const revalidate = 3600; // Revalidate sitemap every hour
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://arrahmanwelfare.org";
+  const baseUrl = getSiteUrl();
 
   // Static core routes
   const staticRoutes: MetadataRoute.Sitemap = [
