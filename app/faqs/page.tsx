@@ -16,6 +16,14 @@ export const metadata: Metadata = {
     title: "Frequently Asked Questions | AWF Pakistan",
     description:
       "Frequently asked questions regarding Zakat policies, tax receipts, donation channels, and charity governance in Pakistan.",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "Arrahman Welfare Foundation Pakistan",
+      },
+    ],
   },
 };
 

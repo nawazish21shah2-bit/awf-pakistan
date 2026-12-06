@@ -29,6 +29,14 @@ export const metadata: Metadata = {
     title: "About Us | Arrahman Welfare Foundation Pakistan",
     description:
       "Our mission, vision, governance pillars, and humanitarian work across Pakistan.",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "Arrahman Welfare Foundation Pakistan",
+      },
+    ],
   },
 };
 
