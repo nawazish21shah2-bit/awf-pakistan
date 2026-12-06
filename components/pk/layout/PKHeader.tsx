@@ -4,10 +4,9 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Heart, Phone, Mail, HeartHandshake } from "lucide-react";
-import { pkSite, mainNav } from "@/data/pk/site";
+import { Menu, X, ChevronDown, Heart, HeartHandshake } from "lucide-react";
+import { mainNav } from "@/data/pk/site";
 import { useI18n } from "@/lib/i18n/context";
-import { PKLocaleToggle } from "./PKLocaleToggle";
 import { cn } from "@/lib/cn";
 
 export function PKHeader() {
