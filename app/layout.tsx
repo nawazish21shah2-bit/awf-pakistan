@@ -8,6 +8,7 @@ import { ColorCustomizer } from "@/components/pk/layout/ColorCustomizer";
 import { PKOrganizationSchema } from "@/components/pk/seo/PKOrganizationSchema";
 import { NavigationProgressBar } from "@/components/pk/layout/NavigationProgressBar";
 import { getSiteUrl } from "@/lib/site-url";
+import { getPKAnnouncement } from "@/lib/queries";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
@@ -74,11 +75,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initialAnnouncement = await getPKAnnouncement();
+
   return (
     <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased text-foreground bg-background">
@@ -93,7 +96,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <PKHeader />
+          <PKHeader initialAnnouncement={initialAnnouncement} />
           <main id="content" className="flex-1">
             {children}
           </main>

@@ -111,3 +111,16 @@ export type Post = {
   sort_order: number;
 };
 
+export type AnnouncementSettings = {
+  enabled: boolean;
+  badge: string;
+  badge_ur: string;
+  message: string;
+  message_ur: string;
+  action_label: string;
+  action_label_ur: string;
+  action_href: string;
+  dismissible: boolean;
+  updated_at?: string;
+};
+

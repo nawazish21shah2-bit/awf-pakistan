@@ -9,6 +9,7 @@ import type {
   FaqCategory,
   Report,
   Post,
+  AnnouncementSettings,
 } from "@/types/cms";
 import { pkFaqs } from "@/data/pk/faqs";
 import { fallbackImpactStats } from "@/data/pk/home";
@@ -517,3 +518,101 @@ export async function getRelatedPKPosts(currentSlug: string): Promise<Post[]> {
   const pool = await getPKRelatedPostPool();
   return pool.filter((p) => p.slug !== currentSlug).slice(0, 3);
 }
+
+export const DEFAULT_PK_ANNOUNCEMENT: AnnouncementSettings = {
+  enabled: true,
+  badge: "Winter Relief",
+  badge_ur: "موسمِ سرما ریلیف",
+  message:
+    "Urgent Appeal: Support winter food packages and emergency medical relief across Pakistan districts.",
+  message_ur:
+    "ہنگامی اپیل: پاکستان بھر کے مستحق اضلاع میں راشن اور ہنگامی امداد کی فراہمی میں مدد کریں۔",
+  action_label: "Donate Today",
+  action_label_ur: "ابھی عطیہ دیں",
+  action_href: "/donate",
+  dismissible: true,
+};
+
+function sanitizePKAnnouncementHref(raw: unknown): string {
+  if (typeof raw !== "string") return DEFAULT_PK_ANNOUNCEMENT.action_href;
+  const trimmed = raw.trim();
+  if (!trimmed) return DEFAULT_PK_ANNOUNCEMENT.action_href;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return DEFAULT_PK_ANNOUNCEMENT.action_href;
+}
+
+export function normalizePKAnnouncement(settings: unknown): AnnouncementSettings {
+  const raw =
+    settings && typeof settings === "object" && "announcement" in settings
+      ? (settings as Record<string, unknown>).announcement
+      : null;
+
+  if (!raw || typeof raw !== "object") {
+    return { ...DEFAULT_PK_ANNOUNCEMENT };
+  }
+
+  const record = raw as Record<string, unknown>;
+  return {
+    enabled:
+      typeof record.enabled === "boolean"
+        ? record.enabled
+        : DEFAULT_PK_ANNOUNCEMENT.enabled,
+    badge:
+      typeof record.badge === "string"
+        ? record.badge.trim()
+        : DEFAULT_PK_ANNOUNCEMENT.badge,
+    badge_ur:
+      typeof record.badge_ur === "string"
+        ? record.badge_ur.trim()
+        : DEFAULT_PK_ANNOUNCEMENT.badge_ur,
+    message:
+      typeof record.message === "string"
+        ? record.message.trim()
+        : DEFAULT_PK_ANNOUNCEMENT.message,
+    message_ur:
+      typeof record.message_ur === "string"
+        ? record.message_ur.trim()
+        : DEFAULT_PK_ANNOUNCEMENT.message_ur,
+    action_label:
+      typeof record.action_label === "string"
+        ? record.action_label.trim()
+        : DEFAULT_PK_ANNOUNCEMENT.action_label,
+    action_label_ur:
+      typeof record.action_label_ur === "string"
+        ? record.action_label_ur.trim()
+        : DEFAULT_PK_ANNOUNCEMENT.action_label_ur,
+    action_href: sanitizePKAnnouncementHref(record.action_href),
+    dismissible:
+      typeof record.dismissible === "boolean"
+        ? record.dismissible
+        : DEFAULT_PK_ANNOUNCEMENT.dismissible,
+    updated_at:
+      typeof record.updated_at === "string" ? record.updated_at : undefined,
+  };
+}
+
+export async function getPKAnnouncementLive(): Promise<AnnouncementSettings> {
+  try {
+    const { data, error } = await supabase
+      .from("sites")
+      .select("settings")
+      .eq("id", PK_SITE_ID)
+      .maybeSingle();
+
+    if (error || !data) {
+      return { ...DEFAULT_PK_ANNOUNCEMENT };
+    }
+    return normalizePKAnnouncement(data.settings);
+  } catch {
+    return { ...DEFAULT_PK_ANNOUNCEMENT };
+  }
+}
+
+const fetchPKAnnouncementCached = unstable_cache(
+  async (): Promise<AnnouncementSettings> => getPKAnnouncementLive(),
+  ["pk-announcement", PK_SITE_ID],
+  { revalidate: REVALIDATE_SECONDS }
+);
+
+export const getPKAnnouncement = cache(fetchPKAnnouncementCached);
