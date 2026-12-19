@@ -103,9 +103,9 @@ export default async function ReportsPage() {
               <Lock className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h3 className="font-bold text-sm text-primary">Backed by AWF Canada</h3>
+              <h3 className="font-bold text-sm text-primary">Transparent Donor Reporting</h3>
               <p className="text-xs text-muted leading-relaxed">
-                Supervised with international Canadian governance and transparent donor reporting.
+                Supervised with rigorous Pakistan governance and transparent donor reporting.
               </p>
             </div>
           </div>

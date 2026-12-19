@@ -1,4 +1,4 @@
-/** Auto-generated program galleries mapping for AWF Pakistan — synchronized with Canadian site */
+/** Auto-generated program galleries mapping for AWF Pakistan */
 export const programGalleries: Record<string, string[]> = {
   "orphan-support-project": [
     "/images/awfca/projects/orphan-support-project/03.jpg",

@@ -27,7 +27,7 @@ const colorSchemes: ColorScheme[] = [
   },
   {
     name: "Teal",
-    description: "Brand-kit teal + lime — quieter authority for Canadian practices.",
+    description: "Brand-kit teal + lime — calm, authoritative visual tone.",
     primary: "#0e4d52",
     primarySoft: "#156a70",
     accent: "#84cc16",

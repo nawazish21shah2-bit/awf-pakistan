@@ -110,8 +110,8 @@ export const whyChooseUsItems = [
   },
   {
     step: "03",
-    title: "International Governance & Audit Standards",
-    description: "Backed by Arrahman Welfare Foundation Canada, bringing international accountability, detailed photographic reporting, and regular third-party audits to Pakistan.",
+    title: "Transparent Governance & Audit Standards",
+    description: "Operating across Pakistan with strict institutional accountability, detailed photographic reporting, and regular third-party audits.",
     image: "/images/awfca/services/community.jpg",
   },
 ];
@@ -146,7 +146,7 @@ export const testimonials = [
     id: 3,
     name: "Tariq Mahmood",
     role: "Donor & Zakat Giver, UAE",
-    quote: "Donating from Dubai to Pakistan has always carried concerns about whether funds truly reach the destitute. With AWF Pakistan's transparent updates and audit trail backed by AWF Canada, I give with complete peace of mind.",
+    quote: "Donating from Dubai to Pakistan has always carried concerns about whether funds truly reach the destitute. With AWF Pakistan's transparent updates and audit trail, I give with complete peace of mind.",
     district: "Overseas Donor (Dubai)",
   },
 ];

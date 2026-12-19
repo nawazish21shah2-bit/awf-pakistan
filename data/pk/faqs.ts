@@ -26,9 +26,9 @@ export const pkFaqs = [
     category: "Donations & Currencies",
   },
   {
-    id: "canada-relationship",
-    question: "What is the relationship between AWF Pakistan and AWF Canada?",
-    answer: "Arrahman Welfare Foundation Pakistan operates in close strategic partnership with Arrahman Welfare Foundation Canada (CRA-registered charity # 766459077RR0001). Canada provides governance oversight, technical expertise, and audit compliance to ensure international standards across all Pakistan field operations.",
+    id: "transparency-accountability",
+    question: "How does AWF Pakistan ensure transparency and accountability?",
+    answer: "Arrahman Welfare Foundation Pakistan is a registered non-profit organization (Reg. No. PB-7811715682944788) operating with strict internal controls, regular third-party financial audits, and photographic project reporting across all field operations in Pakistan.",
     category: "About & Trust",
   },
   {

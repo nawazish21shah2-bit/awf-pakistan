@@ -301,9 +301,9 @@ export function PKFaqAccordion({ initialFaqs, categories }: PKFaqAccordionProps)
             <Sparkles className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h4 className="font-display font-bold text-sm text-primary">Global Compliance</h4>
+            <h4 className="font-display font-bold text-sm text-primary">Verified Governance</h4>
             <p className="text-xs text-muted leading-relaxed">
-              Operated in strategic partnership with CRA-registered AWF Canada (#766459077RR0001).
+              Registered in Pakistan ({pkSite.registrationNo}) with independent audits and transparent reporting.
             </p>
           </div>
         </div>
@@ -334,7 +334,7 @@ export function PKFaqAccordion({ initialFaqs, categories }: PKFaqAccordionProps)
               Still have questions about our work?
             </h3>
             <p className="text-gray-300 text-sm sm:text-base max-w-xl">
-              Our donor relations team in Karachi and Toronto is readily available to answer queries regarding bank transfers, Zakat allocation, and project visits.
+              Our donor relations team in Pakistan is readily available to answer queries regarding bank transfers, Zakat allocation, and project visits.
             </p>
           </div>
 

@@ -26,7 +26,7 @@ export function PKInternationalBridge() {
               </h3>
 
               <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                Whether you donate from Karachi, Lahore, Toronto, London, or Dubai, your funds are accounted for with full institutional governance, transparent banking channels, and photographic distribution reports.
+                Whether you donate from Karachi, Lahore, Islamabad, London, or Dubai, your funds are accounted for with full institutional governance, transparent banking channels, and photographic distribution reports.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-4">

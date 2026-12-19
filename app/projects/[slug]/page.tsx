@@ -220,7 +220,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               )}
             </div>
 
-            {/* Redesigned Glassmorphic / Accent CTA Box (matching Canadian layout) */}
+            {/* Redesigned Glassmorphic / Accent CTA Box */}
             <div className="bg-primary text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 relative overflow-hidden border border-white/10">
               <div className="absolute -top-10 -right-10 w-48 h-48 bg-accent/25 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/15 rounded-full blur-2xl pointer-events-none" />

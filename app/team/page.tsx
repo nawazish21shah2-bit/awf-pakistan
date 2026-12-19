@@ -60,7 +60,7 @@ export default async function TeamPage() {
           </h1>
 
           <p className="text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Combining transparent international governance backed by AWF Canada with passionate, verified field coordinators across Pakistan.
+            Combining transparent governance and accountability with passionate, verified field coordinators across Pakistan.
           </p>
 
           {/* Breadcrumbs */}

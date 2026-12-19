@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import enMessages from "@/messages/en.json";
+import { pkSite } from "@/data/pk/site";
 
 const pillars = [
   {
@@ -40,11 +41,11 @@ const pillars = [
   {
     step: "03",
     icon: ShieldCheck,
-    title: "International Governance",
-    subtitle: "AWF Canada Backed",
+    title: "Transparent Governance",
+    subtitle: "Independent Audits",
     description:
-      "Operated in close alignment with Arrahman Welfare Foundation Canada (CRA #766459077RR0001), ensuring international audit standards and photo reporting.",
-    badge: "CRA Aligned",
+      `Registered in Pakistan (Reg. No. ${pkSite.registrationNo}) with strict internal controls, independent annual audits, and photographic project reporting.`,
+    badge: "Independently Audited",
     features: [
       "Independent annual third-party audits",
       "Transparent multi-currency wire trails",

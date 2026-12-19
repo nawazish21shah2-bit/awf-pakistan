@@ -16,7 +16,7 @@ export default function LegalDisclaimerPage() {
       <PKPageHero
         badge="Legal & Compliance"
         title="Legal Disclaimer"
-        description="Regulatory disclosures regarding non-profit operations, tax receipt eligibility under FBR guidelines, and operational coordination with AWF Canada."
+        description="Regulatory disclosures regarding non-profit operations, tax receipt eligibility under FBR guidelines, and governance standards across Pakistan."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Disclaimer" },

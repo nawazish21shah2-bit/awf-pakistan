@@ -21,7 +21,7 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const metadata: Metadata = {
   title: "About Us | Arrahman Welfare Foundation Pakistan",
   description:
-    "Learn about Arrahman Welfare Foundation Pakistan, our mission to combat poverty, 100% Zakat Tamleek compliance, SECP registration, and our strategic governance partnership with AWF Canada.",
+    "Learn about Arrahman Welfare Foundation Pakistan, our mission to combat poverty, 100% Zakat Tamleek compliance, SECP registration, and our transparent governance across Pakistan.",
   alternates: {
     canonical: "/about",
   },
@@ -105,7 +105,7 @@ export default function AboutPage() {
       <PKPageHero
         badge="Our Identity & Purpose"
         title="Restoring Dignity & Empowering Families"
-        description="Driven by Islamic principles of authentic Tamleek and international governance standards, Arrahman Welfare Foundation transforms lives across 24+ districts in Pakistan."
+        description="Driven by Islamic principles of authentic Tamleek and transparent governance standards, Arrahman Welfare Foundation transforms lives across 24+ districts in Pakistan."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About Us" },
@@ -263,7 +263,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 5. Strategic Partnership with AWF Canada */}
+        {/* 5. Independent Governance & Accountability */}
         <section className="bg-gradient-to-br from-primary via-primary-soft to-primary text-white rounded-3xl p-8 sm:p-12 md:p-16 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(var(--color-accent)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
@@ -272,19 +272,19 @@ export default function AboutPage() {
             <div className="lg:col-span-8 space-y-5">
               <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/40 text-accent-soft px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                 <Globe className="w-3.5 h-3.5 text-accent" />
-                <span>Global Governance Bridge</span>
+                <span>Institutional Governance</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-display font-bold text-white leading-tight">
-                Backed by Arrahman Welfare Foundation Canada
+                Committed to Transparent Governance in Pakistan
               </h2>
 
               <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed">
-                AWF Pakistan operates under strict governance and audit oversight aligned with <strong>Arrahman Welfare Foundation Canada</strong> (CRA-registered charity # 766459077RR0001).
+                AWF Pakistan operates as a registered non-profit organization in Pakistan (<strong>Reg. No. {pkSite.registrationNo}</strong>) under strict internal controls and independent audit oversight.
               </p>
 
               <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-                This partnership guarantees that international donors contributing in CAD, USD, AED, SAR, or GBP receive full institutional accountability, verified wire distribution, and independent third-party audits.
+                Our governance framework guarantees that local and overseas donors contributing in PKR, USD, AED, SAR, or GBP receive full institutional accountability, verified bank distribution, and independent third-party audits.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-4">
@@ -313,7 +313,7 @@ export default function AboutPage() {
               <div className="space-y-2 text-xs text-gray-200">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Canada CRA Charity # 766459077RR0001</span>
+                  <span>Pakistan Reg. No. {pkSite.registrationNo}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
