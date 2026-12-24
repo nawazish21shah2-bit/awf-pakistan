@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Arrahman Welfare Foundation Pakistan",
+  title: "Privacy Policy",
   description: "Privacy Policy for Arrahman Welfare Foundation Pakistan.",
   alternates: {
     canonical: "/privacy-policy",

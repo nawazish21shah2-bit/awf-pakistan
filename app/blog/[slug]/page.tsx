@@ -35,10 +35,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPKPostBySlug(params.slug);
-  if (!post) return { title: "Story | AWF Pakistan" };
+  if (!post) return { title: "Story" };
 
   return {
-    title: `${post.title} | AWF Pakistan`,
+    title: post.title,
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${params.slug}`,

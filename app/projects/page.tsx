@@ -8,7 +8,7 @@ import { pkProgramCategories } from "@/data/pk/program-categories";
 import { ProjectsShell } from "./ProjectsClient";
 
 export const metadata: Metadata = {
-  title: "Our Projects & Field Initiatives | AWF Pakistan",
+  title: "Our Projects & Field Initiatives",
   description:
     "Explore Zakat-eligible humanitarian and welfare initiatives active across Pakistan, verified and delivered transparently on the ground.",
   alternates: {

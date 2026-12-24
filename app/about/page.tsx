@@ -19,14 +19,14 @@ import { pkSite } from "@/data/pk/site";
 import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 
 export const metadata: Metadata = {
-  title: "About Us | Arrahman Welfare Foundation Pakistan",
+  title: "About Us",
   description:
-    "Learn about Arrahman Welfare Foundation Pakistan, our mission to combat poverty, 100% Zakat Tamleek compliance, SECP registration, and our transparent governance across Pakistan.",
+    "Learn about AWF Pakistan (Arrahman Welfare Foundation Pakistan), our mission to combat poverty, 100% Zakat Tamleek compliance, SECP registration, and our transparent governance across Pakistan.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Us | Arrahman Welfare Foundation Pakistan",
+    title: "About Us — AWF Pakistan",
     description:
       "Our mission, vision, governance pillars, and humanitarian work across Pakistan.",
     images: [

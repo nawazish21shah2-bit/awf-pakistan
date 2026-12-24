@@ -5,7 +5,7 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Online Payments Launching Soon | AWF Pakistan",
+  title: "Online Payments Launching Soon",
   description: "Card payment integration is launching soon for AWF Pakistan. Bank transfer and WhatsApp giving are currently active.",
   alternates: {
     canonical: "/payment-coming-soon",

@@ -27,10 +27,10 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Arrahman Welfare Foundation Pakistan | Zakat, Food, Education & Emergency Relief",
+    default: "AWF Pakistan — Arrahman Welfare Foundation Pakistan | Zakat & Relief",
     template: "%s — AWF Pakistan",
   },
-  description: "Arrahman Welfare Foundation Pakistan is a transparent, registered welfare organization fighting poverty through Zakat-eligible food support, marriage kits, education scholarships, and clean water.",
+  description: "AWF Pakistan (Arrahman Welfare Foundation Pakistan) is a registered welfare organization fighting poverty through Zakat-eligible food support, marriage kits, education scholarships, and clean water.",
   keywords: [
     "AWF Pakistan",
     "Arrahman Welfare Foundation Pakistan",
@@ -52,22 +52,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     url: siteUrl,
-    siteName: "Arrahman Welfare Foundation Pakistan",
-    title: "Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
-    description: "Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
+    siteName: "AWF Pakistan — Arrahman Welfare Foundation Pakistan",
+    title: "AWF Pakistan — Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
+    description: "AWF Pakistan delivers Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
     images: [
       {
         url: "/images/pk/hero/hero-clean-water.jpg",
         width: 1200,
         height: 630,
-        alt: "Arrahman Welfare Foundation Pakistan | Solar Water Treatment & Community Aid",
+        alt: "AWF Pakistan — Arrahman Welfare Foundation Pakistan | Solar Water Treatment & Community Aid",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
-    description: "Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
+    title: "AWF Pakistan — Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
+    description: "AWF Pakistan delivers Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
     images: ["/images/pk/hero/hero-clean-water.jpg"],
   },
   verification: {

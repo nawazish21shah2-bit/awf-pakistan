@@ -3,7 +3,7 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 import { DonatePortal } from "./DonatePortal";
 
 export const metadata: Metadata = {
-  title: "Donate to AWF Pakistan",
+  title: "Donate",
   description:
     "Support Zakat-eligible marriage kits, ration packages, student scholarships, and clean drinking water across Pakistan via verified bank transfer or WhatsApp.",
   alternates: {

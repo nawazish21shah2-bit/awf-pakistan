@@ -3,14 +3,14 @@ import { pkSite } from "@/data/pk/site";
 
 export function PKOrganizationSchema() {
   const siteUrl = getSiteUrl();
-  const schema = {
+  const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "NGO",
     "name": "Arrahman Welfare Foundation Pakistan",
-    "alternateName": "AWF Pakistan",
+    "alternateName": ["AWF Pakistan", "Arrahman Welfare Foundation"],
     "url": siteUrl,
     "logo": `${siteUrl}/images/awf-logo.png`,
-    "description": "Registered welfare organization in Pakistan (Reg. No. PB-7811715682944788) providing Zakat-eligible food aid, educational scholarships, marriage support, and clean water.",
+    "description": "AWF Pakistan (Arrahman Welfare Foundation Pakistan) is a registered welfare organization in Pakistan (Reg. No. PB-7811715682944788) providing Zakat-eligible food aid, educational scholarships, marriage support, and clean water.",
     "identifier": "PB-7811715682944788",
     "address": {
       "@type": "PostalAddress",
@@ -33,10 +33,24 @@ export function PKOrganizationSchema() {
     ]
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AWF Pakistan",
+    "alternateName": ["Arrahman Welfare Foundation Pakistan", "Arrahman Welfare Foundation"],
+    "url": siteUrl
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+    </>
   );
 }

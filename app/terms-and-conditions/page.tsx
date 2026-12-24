@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Arrahman Welfare Foundation Pakistan",
+  title: "Terms & Conditions",
   description: "Terms & Conditions for Arrahman Welfare Foundation Pakistan.",
   alternates: {
     canonical: "/terms-and-conditions",

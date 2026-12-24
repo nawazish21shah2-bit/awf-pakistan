@@ -30,7 +30,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getPKProgramBySlug(params.slug);
-  if (!project) return { title: "Project Details | AWF Pakistan" };
+  if (!project) return { title: "Project Details" };
 
   const summaryText = Array.isArray(project.summary)
     ? project.summary[0]
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : "Explore AWF Pakistan welfare programs.";
 
   return {
-    title: `${project.title} | AWF Pakistan`,
+    title: project.title,
     description: summaryText,
     alternates: {
       canonical: `/projects/${params.slug}`,

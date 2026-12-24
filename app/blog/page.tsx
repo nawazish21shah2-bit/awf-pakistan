@@ -6,7 +6,7 @@ import { getPKPosts } from "@/lib/queries";
 import { BlogShell, type BlogTagOption } from "./BlogClient";
 
 export const metadata: Metadata = {
-  title: "Field Stories & News | Arrahman Welfare Foundation Pakistan",
+  title: "Field Stories & News",
   description:
     "Read the latest updates, field stories, and community impact reports from Arrahman Welfare Foundation across Pakistan.",
   alternates: {

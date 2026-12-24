@@ -13,7 +13,7 @@ import { getPKReports } from "@/lib/queries";
 import { ReportsFilterSection, type ReportYearOption } from "./ReportsClient";
 
 export const metadata: Metadata = {
-  title: "Reports, Financial Audits & Governance | AWF Pakistan",
+  title: "Reports, Financial Audits & Governance",
   description:
     "Official annual reports, statutory financial statements, and project impact evaluations for Arrahman Welfare Foundation Pakistan.",
   alternates: {

@@ -6,7 +6,7 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Arrahman Welfare Foundation Pakistan",
+  title: "Frequently Asked Questions",
   description:
     "Get clear, verified answers regarding Zakat eligibility, foreign currency contributions, SECP compliance, project governance, and tax deduction receipts in Pakistan.",
   alternates: {
