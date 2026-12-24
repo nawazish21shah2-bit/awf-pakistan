@@ -144,10 +144,10 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {/* Main 2-Column Detail Layout */}
       <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          {/* Column 1: Images & Photo Gallery (5 cols on Desktop) */}
-          <div className="lg:col-span-6 space-y-6 lg:sticky lg:top-28 z-10">
+          {/* Column 1: Images & Photo Gallery (6 cols on Desktop, after description on mobile) */}
+          <div className="order-3 lg:order-none lg:col-span-6 space-y-6 lg:sticky lg:top-28 z-10">
             <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gray-900 border border-gray-200/80 shadow-soft group">
               <Image
                 src={heroImage}
@@ -170,11 +170,11 @@ export default async function ProjectDetailPage({ params }: Props) {
             )}
           </div>
 
-          {/* Column 2: Content, Tags & Glassmorphic CTA Box (7 cols on Desktop) */}
-          <div className="lg:col-span-6 space-y-8">
+          {/* Column 2: Content, Tags & Glassmorphic CTA Box (6 cols on Desktop; description above images & CTA below on mobile) */}
+          <div className="contents lg:block lg:col-span-6 lg:space-y-8">
             
             {/* Header Eyebrow & Badges */}
-            <div className="space-y-4">
+            <div className="order-1 lg:order-none space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-accent uppercase tracking-wider bg-accent/10 px-3.5 py-1.5 rounded-full">
                   <Folder className="w-3.5 h-3.5" />
@@ -205,7 +205,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {/* Content Narrative */}
-            <div className="space-y-4 text-muted text-sm sm:text-base leading-relaxed bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-soft">
+            <div className="order-2 lg:order-none space-y-4 text-muted text-sm sm:text-base leading-relaxed bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/80 shadow-soft">
               {contentHtml ? (
                 <div
                   className="prose prose-slate max-w-none text-muted leading-relaxed"
@@ -221,7 +221,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {/* Redesigned Glassmorphic / Accent CTA Box */}
-            <div className="bg-primary text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 relative overflow-hidden border border-white/10">
+            <div className="order-4 lg:order-none bg-primary text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 relative overflow-hidden border border-white/10">
               <div className="absolute -top-10 -right-10 w-48 h-48 bg-accent/25 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/15 rounded-full blur-2xl pointer-events-none" />
 

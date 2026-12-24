@@ -74,7 +74,7 @@ export function PKHeader({
           </Link>
 
           {/* Navigation Links Right */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {mainNav.map((item) => {
               const label = t(item.labelKey, item.labelKey);
               const isActive = pathname === item.href;
@@ -91,7 +91,7 @@ export function PKHeader({
                     <Link
                       href={item.href}
                       className={cn(
-                        "inline-flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors",
+                        "whitespace-nowrap inline-flex items-center gap-1 px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors",
                         scrolled
                           ? isActive
                             ? "text-gray-900 bg-gray-100"
@@ -129,7 +129,7 @@ export function PKHeader({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "px-3 py-2 text-sm font-medium rounded-lg transition-colors",
+                    "whitespace-nowrap px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors",
                     scrolled
                       ? isActive
                         ? "text-gray-900 bg-gray-100"
@@ -146,11 +146,11 @@ export function PKHeader({
           </nav>
 
           {/* Donate Button & Language Toggle Far Right */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             {/* <PKLocaleToggle scrolled={scrolled} /> */}
             <Link
               href="/donate"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-deep text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-glow transition-all hover:scale-105 active:scale-95"
+              className="whitespace-nowrap inline-flex items-center gap-2 bg-accent hover:bg-accent-deep text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-glow transition-all hover:scale-105 active:scale-95"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>{t("nav.donate", "Donate Now")}</span>
