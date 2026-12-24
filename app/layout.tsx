@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Manrope, Fraunces } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { PKHeader } from "@/components/pk/layout/PKHeader";
 import { PKFooter } from "@/components/pk/layout/PKFooter";
-import { ColorCustomizer } from "@/components/pk/layout/ColorCustomizer";
+// import { ColorCustomizer } from "@/components/pk/layout/ColorCustomizer";
 import { PKOrganizationSchema } from "@/components/pk/seo/PKOrganizationSchema";
 import { NavigationProgressBar } from "@/components/pk/layout/NavigationProgressBar";
 import { getSiteUrl } from "@/lib/site-url";
@@ -12,6 +13,8 @@ import { getPKAnnouncement } from "@/lib/queries";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
+const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
+const isValidGaId = /^G-[A-Z0-9]+$/i.test(gaId);
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -45,8 +48,12 @@ export const metadata: Metadata = {
   ],
   metadataBase: new URL(siteUrl),
   icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
+    icon: [
+      { url: "/favicon.png", sizes: "64x64", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icon-192.png",
   },
   openGraph: {
     type: "website",
@@ -57,9 +64,9 @@ export const metadata: Metadata = {
     description: "AWF Pakistan delivers Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
     images: [
       {
-        url: "/images/pk/hero/hero-clean-water.jpg",
-        width: 1200,
-        height: 630,
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
         alt: "AWF Pakistan — Arrahman Welfare Foundation Pakistan | Solar Water Treatment & Community Aid",
       },
     ],
@@ -68,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AWF Pakistan — Arrahman Welfare Foundation Pakistan | Delivering Hope & Dignity",
     description: "AWF Pakistan delivers Zakat-eligible humanitarian aid, food packages, student scholarships, and clean water across deserving districts in Pakistan.",
-    images: ["/images/pk/hero/hero-clean-water.jpg"],
+    images: ["/opengraph-image.jpg"],
   },
   verification: {
     google: "O8q4DigpTOdmdD2YbrCNdW9wxSgSW9BnwCSZTd2PrdA",
@@ -85,6 +92,20 @@ export default async function RootLayout({
   return (
     <html lang="en" dir="ltr" className={`${manrope.variable} ${fraunces.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans antialiased text-foreground bg-background">
+        {isValidGaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(gaId)});`}
+            </Script>
+          </>
+        )}
         <Suspense fallback={null}>
           <NavigationProgressBar />
         </Suspense>
@@ -101,7 +122,7 @@ export default async function RootLayout({
             {children}
           </main>
           <PKFooter />
-          <ColorCustomizer />
+          {/* <ColorCustomizer /> */}
         </I18nProvider>
       </body>
     </html>

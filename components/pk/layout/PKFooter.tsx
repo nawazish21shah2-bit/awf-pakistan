@@ -127,7 +127,7 @@ export function PKFooter() {
             </h5>
             <ul className="space-y-2 text-sm text-white/70">
               {footerServices.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link href={link.href} className="hover:text-white hover:underline transition-colors">
                     {link.label}
                   </Link>
@@ -170,7 +170,7 @@ export function PKFooter() {
 
         {/* Bottom Legal bar */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50 text-center md:text-left">
-          <p>{t("footer.copyright", pkSite.copyright)}</p>
+          <p>{pkSite.copyright}</p>
           <div className="flex flex-wrap items-center gap-4 justify-center">
             {/* <PKLocaleToggle className="scale-90" /> */}
             {footerSupport.slice(2).map((item) => (

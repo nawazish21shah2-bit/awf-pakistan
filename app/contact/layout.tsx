@@ -7,6 +7,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/contact",
   },
+  openGraph: {
+    title: "Contact Us — AWF Pakistan",
+    description:
+      "Reach AWF Pakistan for donation verification, WhatsApp support, project inquiries, and volunteer coordination.",
+    url: "/contact",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "Contact AWF Pakistan",
+      },
+    ],
+  },
 };
 
 export default function ContactLayout({

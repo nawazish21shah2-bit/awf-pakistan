@@ -22,7 +22,7 @@ export const pkSite = {
   district: "Rahim Yar Khan",
   province: "Punjab",
   description: "Arrahman Welfare Foundation Pakistan delivers Zakat-eligible food aid, educational scholarships, healthcare support, and clean water across deserving districts in Pakistan.",
-  copyright: `© ${new Date().getFullYear()} Arrahman Welfare Foundation Pakistan. All rights reserved.`,
+  copyright: `© ${new Date().getFullYear()} Arrahman Welfare Foundation Pakistan. All rights reserved. SECP Registered NPO.`,
   bankDetails: {
     bankName: "Meezan Bank Limited",
     accountTitle: "Arrahman Welfare Foundation",

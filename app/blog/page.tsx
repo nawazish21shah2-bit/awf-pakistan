@@ -12,6 +12,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/blog",
   },
+  openGraph: {
+    title: "Field Stories & News — AWF Pakistan",
+    description:
+      "Latest field stories, humanitarian updates, and community impact reports from AWF Pakistan.",
+    url: "/blog",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "AWF Pakistan Field Stories & News",
+      },
+    ],
+  },
 };
 
 export const revalidate = 60;

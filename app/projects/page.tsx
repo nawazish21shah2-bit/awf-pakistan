@@ -14,6 +14,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/projects",
   },
+  openGraph: {
+    title: "Our Projects & Field Initiatives — AWF Pakistan",
+    description:
+      "Explore Zakat-eligible food aid, clean water, education, and welfare initiatives active across Pakistan.",
+    url: "/projects",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "AWF Pakistan Projects & Field Initiatives",
+      },
+    ],
+  },
 };
 
 export const revalidate = 60;

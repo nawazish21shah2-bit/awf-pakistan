@@ -10,6 +10,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/team",
   },
+  openGraph: {
+    title: "Our Leadership & Field Team — AWF Pakistan",
+    description:
+      "Meet the leadership board, directors, and volunteer coordinators behind AWF Pakistan.",
+    url: "/team",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "AWF Pakistan Leadership & Field Team",
+      },
+    ],
+  },
 };
 
 export const revalidate = 60;

@@ -19,6 +19,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/reports",
   },
+  openGraph: {
+    title: "Reports, Financial Audits & Governance — AWF Pakistan",
+    description:
+      "Official annual reports, financial statements, and project impact evaluations from AWF Pakistan.",
+    url: "/reports",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "AWF Pakistan Reports & Audits",
+      },
+    ],
+  },
 };
 
 export const revalidate = 60;

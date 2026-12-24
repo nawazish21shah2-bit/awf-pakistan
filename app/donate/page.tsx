@@ -9,6 +9,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/donate",
   },
+  openGraph: {
+    title: "Donate — AWF Pakistan",
+    description:
+      "Support Zakat-eligible food packages, clean water, education, and marriage kits across Pakistan via verified bank transfer or WhatsApp.",
+    url: "/donate",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1376,
+        height: 768,
+        alt: "Donate to AWF Pakistan",
+      },
+    ],
+  },
 };
 
 export default function DonatePage() {

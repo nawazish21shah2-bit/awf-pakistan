@@ -44,9 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/blog/${params.slug}`,
     },
     openGraph: {
+      type: "article",
       title: post.title,
       description: post.excerpt,
-      images: post.image_url ? [post.image_url] : [],
+      url: `/blog/${params.slug}`,
+      ...(post.published_at ? { publishedTime: post.published_at } : {}),
+      images: post.image_url ? [post.image_url] : ["/opengraph-image.jpg"],
     },
   };
 }
@@ -83,12 +86,63 @@ export default async function BlogDetailPage({ params }: Props) {
       })
     : "Recent Dispatch";
 
-  const shareUrl = `${getSiteUrl()}/blog/${post.slug}`;
+  const siteUrl = getSiteUrl();
+  const shareUrl = `${siteUrl}/blog/${post.slug}`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(post.title);
 
+  const schemaImage = post.image_url
+    ? post.image_url.startsWith("http")
+      ? post.image_url
+      : `${siteUrl}${post.image_url.startsWith("/") ? "" : "/"}${post.image_url}`
+    : `${siteUrl}/opengraph-image.jpg`;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: [schemaImage],
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": shareUrl,
+    },
+    ...(post.published_at ? { datePublished: post.published_at } : {}),
+    author: {
+      "@type": "Organization",
+      name: "Arrahman Welfare Foundation Pakistan",
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AWF Pakistan",
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon-512.png`,
+      },
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: shareUrl },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#fafbfc]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Dynamic Hero Header */}
       <section className="relative py-16 sm:py-24 bg-primary text-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary-soft/90 to-primary/95 z-10" />

@@ -3,7 +3,8 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 
 export const metadata: Metadata = {
   title: "Legal Disclaimer",
-  description: "Legal Disclaimer for Arrahman Welfare Foundation Pakistan.",
+  description:
+    "Read the legal disclaimer for AWF Pakistan covering regulatory disclosures, non-profit status, informational accuracy, and external links.",
   alternates: {
     canonical: "/disclaimer",
   },
@@ -25,21 +26,35 @@ export default function LegalDisclaimerPage() {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="bg-white p-8 sm:p-10 rounded-3xl border border-gray-100 shadow-sm space-y-6 text-muted text-sm sm:text-base leading-relaxed">
-          <p className="text-xs text-muted">Last Updated: March 2026 • Registered SECP NPO</p>
+          <p className="text-xs text-muted">Last Updated: December 2026 &bull; Reg. No. PB-7811715682944788</p>
 
-          <h2 className="text-xl font-display font-bold text-primary pt-2">1. Institutional Governance</h2>
+          <h2 className="text-xl font-display font-bold text-primary pt-2">1. General Information</h2>
           <p>
-            Arrahman Welfare Foundation Pakistan operates in adherence to statutory guidelines enforced by the Securities and Exchange Commission of Pakistan (SECP) and tax compliance standards set forth by the Federal Board of Revenue (FBR).
+            The content published on this website by Arrahman Welfare Foundation Pakistan (AWF Pakistan) is provided for general informational and charitable awareness purposes. While we strive to keep project details, reports, and contact information accurate and current, we make no warranties of completeness or uninterrupted availability.
           </p>
 
-          <h2 className="text-xl font-display font-bold text-primary pt-2">2. Donor Integrity & Data Protection</h2>
+          <h2 className="text-xl font-display font-bold text-primary pt-2">2. Registration &amp; Regulatory Status</h2>
           <p>
-            We do not sell, rent, or lease donor lists to third parties. All financial transactions conducted via bank wire or authorized partners are logged under strict internal controls.
+            Arrahman Welfare Foundation Pakistan operates as a registered non-profit organization in Pakistan (Reg. No. PB-7811715682944788). Any references to tax receipts or statutory compliance are provided for general guidance only; donors should consult their tax advisor regarding personal or corporate deductibility under applicable laws.
           </p>
 
-          <h2 className="text-xl font-display font-bold text-primary pt-2">3. Scholar-Supervised Zakat Execution</h2>
+          <h2 className="text-xl font-display font-bold text-primary pt-2">3. Program Figures &amp; Field Updates</h2>
           <p>
-            All Zakat proceeds are kept strictly segregated from general operational expenses, delivering full value to certified eligible recipients across Pakistan.
+            Impact figures, beneficiary counts, and photographic updates represent reported operational outcomes across our active districts and may be updated as new field verifications and audits are finalized.
+          </p>
+
+          <h2 className="text-xl font-display font-bold text-primary pt-2">4. External Links &amp; Partner Organizations</h2>
+          <p>
+            This website may link to external resources, social media profiles, or international partner entities such as AWF Canada. AWF Pakistan is not responsible for the content, privacy practices, or availability of third-party websites.
+          </p>
+
+          <h2 className="text-xl font-display font-bold text-primary pt-2">5. Contact</h2>
+          <p>
+            For questions regarding this disclaimer, please email{" "}
+            <a href="mailto:info@arrahmanwelfare.org" className="text-accent font-semibold hover:underline">
+              info@arrahmanwelfare.org
+            </a>{" "}
+            or call +92 332 7240914.
           </p>
         </div>
       </main>

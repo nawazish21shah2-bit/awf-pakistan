@@ -169,8 +169,9 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-primary uppercase mb-1">Full Name *</label>
+                    <label htmlFor="contact-name" className="block text-xs font-bold text-primary uppercase mb-1">Full Name *</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={formData.name}
@@ -180,8 +181,9 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-primary uppercase mb-1">Email Address *</label>
+                    <label htmlFor="contact-email" className="block text-xs font-bold text-primary uppercase mb-1">Email Address *</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={formData.email}
@@ -194,8 +196,9 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-primary uppercase mb-1">WhatsApp / Phone</label>
+                    <label htmlFor="contact-phone" className="block text-xs font-bold text-primary uppercase mb-1">WhatsApp / Phone</label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -204,8 +207,9 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-primary uppercase mb-1">Donor Origin Location</label>
+                    <label htmlFor="contact-location" className="block text-xs font-bold text-primary uppercase mb-1">Donor Origin Location</label>
                     <select
+                      id="contact-location"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent text-sm bg-white"
@@ -222,8 +226,9 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-primary uppercase mb-1">Message / Inquiry *</label>
+                  <label htmlFor="contact-message" className="block text-xs font-bold text-primary uppercase mb-1">Message / Inquiry *</label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
                     value={formData.message}
@@ -261,8 +266,8 @@ export default function ContactPage() {
         <div className="rounded-3xl overflow-hidden shadow-md border border-gray-200 h-72 w-full relative bg-gray-100 flex items-center justify-center">
           {mapLoaded ? (
             <iframe
-              title="AWF Pakistan Office Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106197.83984144414!2d72.94605929285408!3d33.6844202!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbfd07891722f%3A0x6059515c3bdb02b6!2sIslamabad%2C%20Islamabad%20Capital%20Territory%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000"
+              title="AWF Pakistan Office Location — Sadiqabad, Rahim Yar Khan"
+              src="https://maps.google.com/maps?q=7-Eidgah%20Market%2C%20Katcheri%20Road%2C%20Sadiqabad%2C%20Rahim%20Yar%20Khan%2C%20Punjab%2C%20Pakistan&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

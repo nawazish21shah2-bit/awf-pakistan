@@ -21,7 +21,7 @@ import { PKPageHero } from "@/components/pk/layout/PKPageHero";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about AWF Pakistan (Arrahman Welfare Foundation Pakistan), our mission to combat poverty, 100% Zakat Tamleek compliance, SECP registration, and our transparent governance across Pakistan.",
+    "Learn about AWF Pakistan (Arrahman Welfare Foundation Pakistan), our 100% Zakat compliance, SECP registration, and transparent governance.",
   alternates: {
     canonical: "/about",
   },

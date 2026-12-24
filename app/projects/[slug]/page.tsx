@@ -13,6 +13,7 @@ import { resolveProjectImage } from "@/lib/images";
 import { PKProgramGallery } from "@/components/pk/projects/PKProgramGallery";
 import { programGalleries } from "@/data/pk/program-galleries";
 import { pkSite } from "@/data/pk/site";
+import { getSiteUrl } from "@/lib/site-url";
 
 type Props = {
   params: { slug: string };
@@ -38,11 +39,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? project.summary
     : "Explore AWF Pakistan welfare programs.";
 
+  const heroImage = resolveProjectImage(
+    project.featured_image_url || project.image_url,
+    project.slug,
+    project.category
+  );
+
   return {
     title: project.title,
     description: summaryText,
     alternates: {
       canonical: `/projects/${params.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — AWF Pakistan`,
+      description: summaryText,
+      url: `/projects/${params.slug}`,
+      images: [heroImage || "/opengraph-image.jpg"],
     },
   };
 }
@@ -97,8 +110,24 @@ export default async function ProjectDetailPage({ params }: Props) {
     project.category
   );
 
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/projects/${project.slug}`;
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/projects` },
+      { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#fafbfc]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Page Hero Header with Dynamic Background */}
       <section className="relative py-16 sm:py-24 bg-primary text-white overflow-hidden z-0">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary-soft/90 to-primary/95 z-0" />
